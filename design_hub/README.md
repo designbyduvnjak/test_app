@@ -10,6 +10,25 @@ uses, so the hub can't show something the app doesn't have.
   first, then opens Chrome.
 - **Terminal:** `./design_hub/run_hub.sh`
 
+## Publish it
+
+The hub is hosted on Firebase Hosting (free Spark plan). Anyone with the link
+can open it. To publish the current state of the code:
+
+```sh
+./design_hub/deploy_hub.sh
+```
+
+It runs the tests, rebuilds the history from git, builds the web app and
+deploys it. The online history stops at the last deploy.
+
+First time only:
+
+1. `npm install -g firebase-tools`
+2. `firebase login`
+3. In `design_hub/`: `firebase use --add` and pick the Firebase project. This
+   writes `.firebaserc`; commit it.
+
 ## What's in it
 
 | Page | What it shows |

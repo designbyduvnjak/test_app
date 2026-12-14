@@ -50,3 +50,6 @@ app.*.map.json
 # Written by tool/generate_history.dart. Regenerated on every run, never committed.
 assets/generated/*
 !assets/generated/.gitkeep
+
+# Firebase CLI cache.
+.firebase/
