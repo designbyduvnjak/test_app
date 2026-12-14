@@ -131,6 +131,20 @@ void main() {
     });
   });
 
+  group('every overview card has a preview', () {
+    test('in-code foundations and components have a thumbnail or an example', () {
+      final onOverview = hubEntries.where((e) => groupOf(e).section != HubSection.patterns);
+      final bare = [for (final e in onOverview) if (e.inCode && e.thumbnail == null && e.examples.isEmpty) e.id];
+      expect(bare, isEmpty, reason: 'These show a placeholder icon on the overview. Add a thumbnail: $bare');
+    });
+    for (final e in hubEntries.where((e) => e.thumbnail != null)) {
+      testWidgets(e.id, (tester) async {
+        await tester.pumpWidget(MaterialApp(home: Scaffold(body: Center(child: Builder(builder: e.thumbnail!)))));
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
+
   group('every component renders', () {
     for (final e in hubEntries.where((e) => e.inCode && e.page == null)) {
       testWidgets(e.id, (tester) async {

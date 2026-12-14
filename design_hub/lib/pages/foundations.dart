@@ -267,6 +267,54 @@ class IconsPage extends StatelessWidget {
   }
 }
 
+// Previews for the overview grid, drawn with the same tokens as the pages.
+
+Widget brandThumb(BuildContext context) => const RaptorLogo(height: 36);
+
+Widget colorsThumb(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+      for (final c in const [RaptorBrand.black, RaptorBrand.midnight, RaptorBrand.sky, RaptorBrand.white, RaptorColors.statusSuccess, RaptorColors.statusDanger])
+        Container(
+          width: 40,
+          height: 40,
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(color: c, shape: BoxShape.circle, border: Border.all(color: RaptorColors.borderDefault)),
+        ),
+    ]);
+
+Widget typeThumb(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+      const Text('Aa', style: RaptorText.brandDisplay),
+      const SizedBox(width: 16),
+      Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('Figtree', style: RaptorText.title3),
+        Text('Regular · Medium · SemiBold', style: RaptorText.footnote.copyWith(color: RaptorColors.textSecondary)),
+      ]),
+    ]);
+
+Widget spacingThumb(BuildContext context) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+      for (final v in const [RaptorSpace.s8, RaptorSpace.s16, RaptorSpace.s24, RaptorSpace.s32, RaptorSpace.s48])
+        Container(
+          width: v * 4,
+          height: 14,
+          margin: const EdgeInsets.symmetric(vertical: 3),
+          decoration: BoxDecoration(color: RaptorColors.bgAccentSoft, borderRadius: BorderRadius.circular(3)),
+        ),
+    ]);
+
+Widget radiusThumb(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+      for (final r in const [RaptorRadius.sm, RaptorRadius.lg, RaptorRadius.xxl, RaptorRadius.full])
+        Container(
+          width: 52,
+          height: 52,
+          margin: const EdgeInsets.symmetric(horizontal: 5),
+          decoration: BoxDecoration(color: RaptorColors.bgSubtle, borderRadius: BorderRadius.circular(r), border: Border.all(color: RaptorColors.borderDashed)),
+        ),
+    ]);
+
+Widget iconsThumb(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+      for (final i in const [RaptorIcons.home, RaptorIcons.card, RaptorIcons.search, RaptorIcons.bell, RaptorIcons.clock, RaptorIcons.check])
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: RaptorIcon(i, size: 28, color: RaptorColors.iconPrimary)),
+    ]);
+
 /// Click to copy, with a short confirmation.
 class CopyOnTap extends StatelessWidget {
   const CopyOnTap({super.key, required this.value, required this.child});
