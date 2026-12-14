@@ -1,0 +1,8 @@
+# Who is asked to review changes to each part of the project.
+# Later lines take priority over earlier ones.
+
+# Design inputs and guidelines: the designer reviews any change.
+/docs/ @designbyduvnjak
+
+# When developers join, add a default owner for the rest of the code, e.g.:
+# *             @frontend-team
