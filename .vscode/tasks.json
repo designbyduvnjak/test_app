@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Design hub: read history from git",
+      "type": "shell",
+      "command": "dart run tool/generate_history.dart",
+      "options": { "cwd": "${workspaceFolder}/design_hub" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent" }
+    }
+  ]
+}

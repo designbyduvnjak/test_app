@@ -1,0 +1,4 @@
+.dart_tool/
+# Packages do not commit a lock file; the apps that use them do.
+pubspec.lock
+build/
