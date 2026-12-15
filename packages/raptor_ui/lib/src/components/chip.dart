@@ -15,8 +15,21 @@ enum RaptorChipVariant {
   box,
 }
 
+enum RaptorChipSize {
+  /// 34 high, Label/Chip 13/18. Filters, sheets, pickers.
+  regular(34, RaptorText.labelChip),
+
+  /// 44 high, Label/Button 15/20. Quick amounts, stretched to share a row.
+  large(RaptorSize.controlMd, RaptorText.labelButton);
+
+  const RaptorChipSize(this.height, this.label);
+  final double height;
+  final TextStyle label;
+}
+
 /// Figma: Chip. Selectable pill for every choice. 34 high, wraps in rows
-/// with 8 gap.
+/// with 8 gap. Given a fixed width (e.g. in an [Expanded]) it centres its
+/// label, and shrinks the label if it doesn't fit.
 class RaptorChip extends StatelessWidget {
   const RaptorChip({
     super.key,
@@ -24,6 +37,7 @@ class RaptorChip extends StatelessWidget {
     this.selected = false,
     this.onTap,
     this.variant = RaptorChipVariant.filter,
+    this.size = RaptorChipSize.regular,
     this.category,
     this.count,
     this.onRemove,
@@ -35,6 +49,7 @@ class RaptorChip extends StatelessWidget {
   /// Null disables the chip.
   final VoidCallback? onTap;
   final RaptorChipVariant variant;
+  final RaptorChipSize size;
 
   /// Shows the 16 px category glyph before the label.
   final RaptorCategory? category;
@@ -66,7 +81,7 @@ class RaptorChip extends StatelessWidget {
         };
         return AnimatedContainer(
           duration: RaptorMotion.fast,
-          height: 34,
+          height: size.height,
           padding: EdgeInsets.only(left: RaptorSpace.s12, right: removable ? 10 : RaptorSpace.s12),
           decoration: BoxDecoration(
             color: bg,
@@ -74,12 +89,14 @@ class RaptorChip extends StatelessWidget {
             borderRadius: BorderRadius.circular(RaptorRadius.full),
             boxShadow: states.contains(WidgetState.focused) ? RaptorElevation.focusRing : null,
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
+          child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
             if (category != null) ...[
               RaptorCategoryGlyph(category!, size: 16, color: fg, cutColor: bg),
               const SizedBox(width: RaptorSpace.s6),
             ],
-            Text(label, style: RaptorText.labelChip.copyWith(color: fg)),
+            Flexible(
+              child: FittedBox(fit: BoxFit.scaleDown, child: Text(label, style: size.label.copyWith(color: fg))),
+            ),
             if (count != null) ...[
               const SizedBox(width: RaptorSpace.s6),
               Text(

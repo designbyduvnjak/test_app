@@ -31,9 +31,11 @@ Widget _amountDemo({String? error}) => StateDemo<RaptorAmountController>(
           builder: (context, value, _) => Column(mainAxisSize: MainAxisSize.min, children: [
             RaptorAmountDisplay(value: value, error: error),
             const SizedBox(height: 16),
-            Wrap(spacing: 8, children: [
-              for (final q in [5, 10, 20, 50])
-                RaptorChip(label: '$q KM', variant: RaptorChipVariant.box, onTap: () => ctrl.set(q)),
+            Row(children: [
+              for (final (i, q) in [5, 10, 20, 50].indexed) ...[
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(child: RaptorChip(label: '$q KM', variant: RaptorChipVariant.box, size: RaptorChipSize.large, onTap: () => ctrl.set(q))),
+              ],
             ]),
             const SizedBox(height: 12),
             RaptorKeypad(onKey: ctrl.press),
@@ -244,6 +246,19 @@ final formEntries = <HubEntry>[
       HubExample('With count', (_) => const RaptorChip(label: 'Groceries', count: 12, onTap: _noop)),
       HubExample('Box · selected', (_) => const RaptorChip(label: '20 KM', variant: RaptorChipVariant.box, selected: true, onTap: _noop), note: 'Filters sheet, quick amounts'),
       HubExample('Removable', (_) => const RaptorChip(label: 'Card', onRemove: _noop), note: 'Applied filter'),
+      HubExample(
+        'Large · quick amounts',
+        (_) => Phone(
+          child: StateDemo<int>(20, (c, v, set) => Row(children: [
+                for (final (i, q) in [5, 10, 20, 50].indexed) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  Expanded(child: RaptorChip(label: '$q KM', variant: RaptorChipVariant.box, size: RaptorChipSize.large, selected: v == q, onTap: () => set(q))),
+                ],
+              ])),
+        ),
+        note: 'Equal widths, as wide as Continue',
+        wide: true,
+      ),
       HubExample('Disabled', (_) => const RaptorChip(label: 'Kids', onTap: null)),
       HubExample(
         'Try it · filter row',
@@ -256,6 +271,7 @@ final formEntries = <HubEntry>[
     playground: (context, k) {
       final label = k.text('Label', 'Groceries');
       final variant = k.choice('Variant', RaptorChipVariant.values);
+      final size = k.choice('Size', RaptorChipSize.values);
       final selected = k.boolean('Selected');
       final category = k.boolean('Glyph') ? RaptorCategory.groceries : null;
       final count = k.boolean('Count') ? 12 : null;
@@ -264,6 +280,7 @@ final formEntries = <HubEntry>[
       k.code(CodeNode('RaptorChip', [
         P.str('label', label),
         P.en('variant', 'RaptorChipVariant', variant, def: RaptorChipVariant.filter),
+        P.en('size', 'RaptorChipSize', size, def: RaptorChipSize.regular),
         P.flag('selected', selected),
         P.en('category', 'RaptorCategory', category),
         P.number('count', count),
@@ -273,6 +290,7 @@ final formEntries = <HubEntry>[
       return RaptorChip(
         label: label,
         variant: variant,
+        size: size,
         selected: selected,
         category: category,
         count: count,
