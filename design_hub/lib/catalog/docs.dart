@@ -291,7 +291,7 @@ const Map<String, HubDocs> hubDocs = {
   ),
   'bill-card': HubDocs(
     desc: 'Bills screen: a summary card on top, then sections Overdue and Coming up. Each bill shows an icon, amount and due text, with a small Mark paid button.',
-    use: ['Bills screen sections: Overdue, Coming up.'],
+    use: ['Bills screen sections: Overdue, Coming up.', 'Home: RaptorBillDueRow with a due-date tile, unpaid bills first, then the latest paid one under a dashed line.'],
     avoid: ['One-off expenses.'],
     place: ['Under the summary card, grouped in sections with a title and a one-line explanation.'],
     content: ['Relative dates: “Due in 1 day”, “Overdue since 10 Nov”.'],
@@ -319,11 +319,11 @@ const Map<String, HubDocs> hubDocs = {
   ),
   'chart': HubDocs(
     desc: 'Insights: spending by day with a period switch, black bars, today in blue and a dashed average line.',
-    use: ['Spending by day on Insights.'],
+    use: ['Spending by day on Insights.', 'Home: RaptorCategoryBreakdown, a donut and legend of where the money went this month.'],
     avoid: ['A single number: use a stat tile.'],
     place: ['Under the section title “Spending by day”.'],
     content: ['Show the average as “avg 33 KM”.'],
-    notes: ['Every chart has a text alternative: the selected value and the average are written out.'],
+    notes: ['Every chart has a text alternative: the selected value and the average are written out.', 'The breakdown shows at most five slices, largest first; colours follow rank (chartSeries), not category. Percentages always add up to 100.'],
     a11y: ['Selected value and average are always written out.'],
     specs: [('Bars', 'bg/inverse, radius 8, 14 gap'), ('Today / selected', 'border/focus blue'), ('Average', '1 px dashed text/tertiary + Caption 1 label'), ('Axis', 'Caption 1, text/secondary')],
     parts: [('Period', 'Segmented control.'), ('Value', 'Selected day and amount.'), ('Bar', 'bg/inverse, radius 8.'), ('Today', 'border/focus blue.'), ('Average', 'Dashed line + label.')],
@@ -470,7 +470,7 @@ const Map<String, HubDocs> hubDocs = {
   ),
   'bottom-nav': HubDocs(
     desc: 'Floating bottom navigation: four tabs and the black Add button in the middle. Active tab has a black icon and bold label, no background.',
-    use: ['Main navigation on every tab screen.'],
+    use: ['Main navigation on every tab screen, over RaptorBottomFade so content fades out under it.'],
     avoid: ['Hidden on flows and in sheets.'],
     place: ['Floating 12 px from the sides, above the home indicator.'],
     content: ['One-word labels, always visible.'],
@@ -483,7 +483,7 @@ const Map<String, HubDocs> hubDocs = {
   ),
   'top-bar': HubDocs(
     desc: 'Tab screens: profile initial left, notifications right, then a small context line and a Large Title. Flows: grey Back, title and an optional small action.',
-    use: ['Top of every screen.'],
+    use: ['Top of every screen.', 'RaptorSectionHeader: section titles on Home, with an optional Ghost “See all ›”.'],
     avoid: ['More than two actions.'],
     place: ['Under the status bar, 16 px side padding.'],
     content: ['Tab screens: context line + Large Title. Flows: “Add new expense”.'],

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../foundation/foundation.dart';
 import '../tokens/colors.dart';
 import '../tokens/layout.dart';
 import '../tokens/typography.dart';
@@ -33,7 +34,7 @@ class RaptorSpendingCard extends StatelessWidget {
     final left = math.max(plan - spent, 0.0);
     final daily = left > 0 && daysLeft > 0 ? left / daysLeft : 0.0;
     final over = spent > plan;
-    String h(double v) => hidden ? '•••' : '${v.toStringAsFixed(2)} KM';
+    String h(double v) => hidden ? '•••' : RaptorFormat.km(v);
     const grey = TextStyle(color: RaptorColors.textTertiary);
     return Container(
       constraints: const BoxConstraints(maxWidth: 358),
@@ -58,8 +59,8 @@ class RaptorSpendingCard extends StatelessWidget {
               right: 0,
               child: Center(
                 child: Semantics(
-                  label: over ? 'Over plan' : '${(spent / plan * 100).round()} percent of plan spent',
-                  child: CustomPaint(size: const Size(250, 140), painter: RaptorGaugePainter(plan == 0 ? 0 : spent / plan)),
+                  label: over ? 'Over plan' : '${plan <= 0 ? 0 : (spent / plan * 100).round()} percent of plan spent',
+                  child: CustomPaint(size: const Size(250, 140), painter: RaptorGaugePainter(plan <= 0 ? 0 : spent / plan)),
                 ),
               ),
             ),
@@ -78,7 +79,7 @@ class RaptorSpendingCard extends StatelessWidget {
         ),
         const SizedBox(height: RaptorSpace.s12),
         Row(children: [
-          Expanded(child: _tile('Left to spend', left, '$daysLeft days to go', RaptorColors.bgSurface)),
+          Expanded(child: _tile('Left to spend', left, daysLeft == 1 ? '1 day to go' : '$daysLeft days to go', RaptorColors.bgSurface)),
           const SizedBox(width: RaptorSpace.s8),
           Expanded(child: _tile('Daily', daily, 'to stay on plan', RaptorColors.bgAccentSoft)),
         ]),
