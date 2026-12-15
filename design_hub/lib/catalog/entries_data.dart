@@ -176,6 +176,19 @@ final dataEntries = <HubEntry>[
         wide: true,
       ),
       HubExample('Paid · extended', (_) => const Phone(child: RaptorBillRow(name: 'Internet', amount: 49.00, dueText: 'Paid 2 Nov', status: RaptorBillStatus.paid, showDivider: false)), wide: true),
+      HubExample(
+        'Home · due dates',
+        (_) => Phone(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            RaptorBillDueRow(name: 'Utilities', amount: 38.20, statusText: 'Overdue · 19 days', dueDate: DateTime(2026, 11, 10), status: RaptorBillStatus.overdue, onTap: _noop),
+            RaptorBillDueRow(name: 'Electricity', amount: 96.40, statusText: 'Due tomorrow', dueDate: DateTime(2026, 11, 30), onTap: _noop),
+            const SizedBox(height: 8, child: Center(child: RaptorDashedLine())),
+            RaptorBillDueRow(name: 'Internet', amount: 49.90, statusText: 'Paid on 1 Nov', dueDate: DateTime(2026, 11, 1), status: RaptorBillStatus.paid, onTap: _noop),
+          ]),
+        ),
+        wide: true,
+        note: 'RaptorBillDueRow · unpaid first, then the latest paid',
+      ),
     ],
     playground: (context, k) {
       final name = k.text('Name', 'Electricity');
@@ -227,6 +240,20 @@ final dataEntries = <HubEntry>[
     sourcePaths: ['$_c/spending_chart.dart'],
     examples: [
       HubExample('Last 7 days', (_) => const Phone(child: RaptorSpendingChart(bars: _week, selectedIndex: 6)), wide: true, note: 'Today in blue'),
+      HubExample(
+        'Home · where your money went',
+        (_) => const Phone(
+          child: RaptorCategoryBreakdown(slices: [
+            RaptorBreakdownSlice(label: 'Groceries', amount: 413.06),
+            RaptorBreakdownSlice(label: 'Eating out', amount: 148.70),
+            RaptorBreakdownSlice(label: 'Coffee out', amount: 82.61),
+            RaptorBreakdownSlice(label: 'Transport', amount: 74.35),
+            RaptorBreakdownSlice(label: 'Home and Other', amount: 107.40),
+          ]),
+        ),
+        wide: true,
+        note: 'RaptorCategoryBreakdown · colours follow rank',
+      ),
       HubExample(
         'Try it · period and selection',
         (_) => Phone(

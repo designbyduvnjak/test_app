@@ -228,6 +228,28 @@ final navigationEntries = <HubEntry>[
         ),
         wide: true,
       ),
+      HubExample(
+        'Over content · bottom fade',
+        (_) => SizedBox(
+          width: 375,
+          height: 170,
+          child: Stack(children: [
+            const Positioned.fill(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Column(children: [
+                  RaptorExpenseRow(category: RaptorCategory.groceries, title: 'Bingo', person: 'Amer', method: 'Card', amount: 52.30, time: 'Yesterday, 19:12', showDivider: false),
+                  RaptorExpenseRow(category: RaptorCategory.eatingOut, title: 'Restoran Kibe', person: 'Zejneba', method: 'Card', amount: 46.00, time: 'Yesterday, 13:30', showDivider: false),
+                ]),
+              ),
+            ),
+            const Positioned(left: 0, right: 0, bottom: 0, child: RaptorBottomFade()),
+            Positioned(left: 0, right: 0, bottom: 0, child: RaptorBottomNav(current: RaptorTab.home, onTab: (_) {}, onAdd: _noop)),
+          ]),
+        ),
+        wide: true,
+        note: 'RaptorBottomFade · white gradient behind the nav',
+      ),
     ],
     playground: (context, k) {
       final current = k.choice('Current tab', RaptorTab.values);
@@ -264,6 +286,17 @@ final navigationEntries = <HubEntry>[
         ),
         wide: true,
         note: 'Back is bg/subtle',
+      ),
+      HubExample(
+        'Section header',
+        (_) => const Phone(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            RaptorSectionHeader(title: 'Recent purchases', onAction: _noop),
+            RaptorSectionHeader(title: 'Bills'),
+          ]),
+        ),
+        wide: true,
+        note: 'RaptorSectionHeader · Ghost “See all ›” is optional',
       ),
     ],
     playground: (context, k) {
