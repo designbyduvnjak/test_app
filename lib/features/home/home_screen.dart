@@ -29,6 +29,7 @@ class HomeScreen extends StatefulWidget {
     this.onSeeInsights,
     this.onScanReceipt,
     this.onAddManually,
+    this.spentTarget,
   });
 
   final HomeSummary summary;
@@ -57,6 +58,13 @@ class HomeScreen extends StatefulWidget {
 
   /// Starts Add expense at step 1.
   final VoidCallback? onAddManually;
+
+  /// Put on the "Spent so far" amount, so a saved receipt can fly into it
+  /// (Add expense step 3).
+  final GlobalKey? spentTarget;
+
+  /// How long the Spending card takes to count to a new total.
+  static const countDuration = Duration(milliseconds: 700);
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -147,6 +155,10 @@ class _HomeContent extends StatelessWidget {
   final HomeScreen widget;
   final double bottomPadding;
 
+  /// Where RaptorSpendingCard draws the "Spent so far" amount: its 20 top
+  /// padding, the readout's 100 and the 18 px label above the amount.
+  static const _spentTop = 20.0 + 100 + 18;
+
   @override
   Widget build(BuildContext context) {
     final s = widget.summary;
@@ -165,12 +177,28 @@ class _HomeContent extends StatelessWidget {
           onNotifications: widget.onNotifications,
         ),
         const SizedBox(height: RaptorSpace.s20),
-        RaptorSpendingCard(
-          month: HomeFormat.month(s.today),
-          spent: toKm(s.spent),
-          plan: toKm(s.plan),
-          daysLeft: s.daysToGo,
-        ),
+        Stack(children: [
+          // A new total is counted up to, e.g. as a saved receipt lands in it.
+          TweenAnimationBuilder<double>(
+            tween: Tween(end: toKm(s.spent)),
+            duration: HomeScreen.countDuration,
+            curve: Curves.easeOutCubic,
+            builder: (context, spent, _) => RaptorSpendingCard(
+              month: HomeFormat.month(s.today),
+              spent: spent,
+              plan: toKm(s.plan),
+              daysLeft: s.daysToGo,
+            ),
+          ),
+          if (widget.spentTarget != null)
+            Positioned(
+              left: 0,
+              right: 0,
+              top: _spentTop,
+              height: RaptorText.displayHero.fontSize! * RaptorText.displayHero.height!,
+              child: IgnorePointer(child: SizedBox(key: widget.spentTarget)),
+            ),
+        ]),
         _Section(
           title: 'Recent purchases',
           onAction: s.recent.isEmpty ? null : widget.onSeeAllExpenses,
