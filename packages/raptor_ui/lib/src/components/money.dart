@@ -11,6 +11,9 @@ enum RaptorMoneySize {
   /// Title/Title 1 24/30. Tiles, stats.
   medium,
 
+  /// Title/Title 2 20/26. Totals inside charts.
+  compact,
+
   /// Subheadline Medium 15/20. Rows.
   small,
 }
@@ -32,7 +35,7 @@ class RaptorMoney extends StatelessWidget {
   final RaptorMoneySize size;
   final Color color;
 
-  /// Defaults: tertiary at large, body at medium, same colour at small.
+  /// Defaults: tertiary at large, body at medium, same colour at compact and small.
   final Color? decimalsColor;
   final String currency;
 
@@ -47,13 +50,14 @@ class RaptorMoney extends StatelessWidget {
     final base = switch (size) {
       RaptorMoneySize.large => RaptorText.displayHero,
       RaptorMoneySize.medium => RaptorText.title1,
+      RaptorMoneySize.compact => RaptorText.title2,
       RaptorMoneySize.small => RaptorText.subheadlineMedium,
     };
     final dec = decimalsColor ??
         switch (size) {
           RaptorMoneySize.large => RaptorColors.textTertiary,
           RaptorMoneySize.medium => RaptorColors.textBody,
-          RaptorMoneySize.small => color,
+          RaptorMoneySize.compact || RaptorMoneySize.small => color,
         };
     final curSize = currencySize ?? (size == RaptorMoneySize.small ? base.fontSize! : base.fontSize! * .45);
     final (whole, cents) = RaptorFormat.split(amount);

@@ -4,6 +4,7 @@ import '../icons/raptor_icons.dart';
 import '../tokens/colors.dart';
 import '../tokens/layout.dart';
 import '../tokens/typography.dart';
+import 'button.dart';
 import 'icon_button.dart';
 
 /// Figma: Top bar (tab screens). Profile initial left, notifications right,
@@ -48,6 +49,50 @@ class RaptorTopBar extends StatelessWidget {
         child: Text(title, style: RaptorText.displayLargeTitle.copyWith(color: RaptorColors.textPrimary)),
       ),
     ]);
+  }
+}
+
+/// Figma: Section header. Section title on the left and an optional Ghost
+/// link on the right ("See all ›") that opens the full list.
+///
+/// The link keeps its 44 px hit area, so the header is 44 high with the
+/// 32 px link centred in it.
+class RaptorSectionHeader extends StatelessWidget {
+  const RaptorSectionHeader({super.key, required this.title, this.actionLabel = 'See all', this.onAction});
+
+  /// "Recent purchases", "Bills", "Where your money went".
+  final String title;
+  final String actionLabel;
+
+  /// Null hides the link.
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: RaptorSize.controlSm),
+      child: Row(children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: RaptorText.section.copyWith(color: RaptorColors.textPrimary)),
+          ),
+        ),
+        if (onAction != null)
+          // The chevron lines up with the content edge: the Ghost button's
+          // right padding sits outside it.
+          Transform.translate(
+            offset: const Offset(RaptorSpace.s8, 0),
+            child: RaptorButton(
+              label: actionLabel,
+              variant: RaptorButtonVariant.ghost,
+              size: RaptorButtonSize.small,
+              trailingIcon: RaptorIcons.chevronRight,
+              onPressed: onAction,
+            ),
+          ),
+      ]),
+    );
   }
 }
 

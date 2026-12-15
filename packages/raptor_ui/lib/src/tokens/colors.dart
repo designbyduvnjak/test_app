@@ -43,6 +43,11 @@ abstract final class RaptorPrimitives {
   static const green50 = Color(0xFFE4F5EA);
   static const amber700 = Color(0xFFA15C00);
   static const amber50 = Color(0xFFFCF2E1);
+  static const sky600 = Color(0xFF4583DC);
+  static const sky400 = Color(0xFF95BFF9);
+  static const midnight700 = Color(0xFF233A63);
+  static const midnight400 = Color(0xFF6F87B3);
+  static const midnight200 = Color(0xFFC6D1E5);
 
   static const List<ColorToken> all = [
     ColorToken('white', white),
@@ -68,6 +73,11 @@ abstract final class RaptorPrimitives {
     ColorToken('green/50', green50),
     ColorToken('amber/700', amber700),
     ColorToken('amber/50', amber50),
+    ColorToken('sky/600', sky600),
+    ColorToken('sky/400', sky400),
+    ColorToken('midnight/700', midnight700),
+    ColorToken('midnight/400', midnight400),
+    ColorToken('midnight/200', midnight200),
   ];
 }
 
@@ -109,6 +119,17 @@ abstract final class RaptorColors {
   static const statusSuccess = RaptorPrimitives.green700;
   static const statusSuccessSoft = RaptorPrimitives.green50;
 
+  // Chart
+  /// Slices of a category breakdown, largest first. Figma: Home / Where your
+  /// money went. Unlike the category colours, these follow rank, not category.
+  static const chartSeries = [
+    RaptorPrimitives.sky600,
+    RaptorPrimitives.sky400,
+    RaptorPrimitives.midnight700,
+    RaptorPrimitives.midnight400,
+    RaptorPrimitives.midnight200,
+  ];
+
   // ---------------------------------------------------------------------
   // Open points: values drawn in Figma that are not tokens yet.
   // Kept here so they are used consistently until Figma decides.
@@ -142,6 +163,9 @@ abstract final class RaptorColors {
 
   /// Dimmed screen behind sheets and dialogs.
   static const scrim = Color(0x730B0B0C);
+
+  /// White veil over the screen while the Add menu is open (white at 72 %).
+  static const veil = Color(0xB8FFFFFF);
 
   static const Map<String, List<ColorToken>> groups = {
     'Text': [
@@ -190,6 +214,7 @@ abstract final class RaptorColors {
     ColorToken('search clear', searchClear),
     ColorToken('border disabled', borderDisabled),
     ColorToken('sky/400 (gauge)', sky400),
+    ColorToken('veil (white 72%)', veil),
   ];
 }
 

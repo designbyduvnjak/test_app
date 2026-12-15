@@ -1,11 +1,13 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/widgets.dart';
 
 import '../foundation/foundation.dart';
 import '../tokens/colors.dart';
 import '../tokens/layout.dart';
 import '../tokens/typography.dart';
+import 'money.dart';
 
 @immutable
 class RaptorChartBar {
@@ -101,4 +103,139 @@ class RaptorSpendingChart extends StatelessWidget {
       }),
     );
   }
+}
+
+@immutable
+class RaptorBreakdownSlice {
+  const RaptorBreakdownSlice({required this.label, required this.amount});
+
+  /// "Groceries", or a grouped label such as "Home and Other".
+  final String label;
+  final double amount;
+}
+
+/// Figma: Home / Where your money went. Donut with the month's total in the
+/// middle and a legend with each slice's share. Largest slice first, at most
+/// five; colours follow rank ([RaptorColors.chartSeries]).
+class RaptorCategoryBreakdown extends StatelessWidget {
+  const RaptorCategoryBreakdown({super.key, required this.slices, this.totalLabel = 'Total'});
+
+  final List<RaptorBreakdownSlice> slices;
+  final String totalLabel;
+
+  /// Whole percentages that add up to 100 (largest remainder), so the
+  /// legend never reads 99 % or 101 %.
+  static List<int> percents(List<double> values) {
+    final total = values.fold<double>(0, (s, v) => s + v);
+    if (total <= 0) return [for (final _ in values) 0];
+    final exact = [for (final v in values) v / total * 100];
+    final whole = [for (final e in exact) e.floor()];
+    var missing = 100 - whole.fold<int>(0, (s, v) => s + v);
+    final order = List.generate(values.length, (i) => i)..sort((a, b) => (exact[b] - whole[b]).compareTo(exact[a] - whole[a]));
+    for (final i in order) {
+      if (missing <= 0) break;
+      whole[i]++;
+      missing--;
+    }
+    return whole;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    assert(slices.length <= RaptorColors.chartSeries.length, 'At most five slices: group the rest into the last one');
+    final total = slices.fold<double>(0, (s, x) => s + x.amount);
+    final pct = percents([for (final s in slices) s.amount]);
+    final spoken = [for (var i = 0; i < slices.length; i++) '${slices[i].label} ${pct[i]} percent'].join(', ');
+    return Semantics(
+      container: true,
+      label: '$totalLabel ${RaptorFormat.km(total)}. $spoken',
+      child: ExcludeSemantics(
+        child: Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(color: RaptorColors.bgApp, borderRadius: BorderRadius.circular(RaptorRadius.xxl)),
+          child: Row(children: [
+            SizedBox.square(
+              dimension: 140,
+              child: CustomPaint(
+                painter: _DonutPainter([for (final s in slices) total <= 0 ? 0 : s.amount / total]),
+                child: Center(
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(totalLabel, style: RaptorText.footnote.copyWith(color: RaptorColors.textSecondary)),
+                    RaptorMoney(total, size: RaptorMoneySize.compact, currencySize: 12),
+                  ]),
+                ),
+              ),
+            ),
+            const SizedBox(width: RaptorSpace.s20),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                for (var i = 0; i < slices.length; i++) ...[
+                  if (i > 0) const SizedBox(height: RaptorSpace.s12),
+                  Row(children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(color: RaptorColors.chartSeries[i], shape: BoxShape.circle),
+                    ),
+                    const SizedBox(width: RaptorSpace.s8),
+                    Expanded(
+                      child: Text(
+                        slices[i].label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: RaptorText.footnote.copyWith(color: RaptorColors.textSecondary),
+                      ),
+                    ),
+                    const SizedBox(width: RaptorSpace.s8),
+                    Text(
+                      '${pct[i]}%',
+                      style: RaptorText.caption1.copyWith(color: RaptorColors.textPrimary, fontFeatures: const [FontFeature.tabularFigures()]),
+                    ),
+                  ]),
+                ],
+              ]),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// 10 px ring, slices clockwise from 12 o'clock with a 3 px gap between them.
+class _DonutPainter extends CustomPainter {
+  _DonutPainter(this.fractions);
+
+  final List<double> fractions;
+
+  static const _stroke = 10.0;
+  static const _gap = 3.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = size.shortestSide / 2 - _stroke / 2;
+    final rect = Rect.fromCircle(center: size.center(Offset.zero), radius: r);
+    final drawn = [for (var i = 0; i < fractions.length; i++) if (fractions[i] > 0) i];
+    final gap = drawn.length > 1 ? _gap / r : 0.0;
+    var start = -math.pi / 2;
+    for (final i in drawn) {
+      final sweep = fractions[i] * 2 * math.pi;
+      if (sweep > gap) {
+        canvas.drawArc(
+          rect,
+          start + gap / 2,
+          sweep - gap,
+          false,
+          Paint()
+            ..color = RaptorColors.chartSeries[i]
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = _stroke,
+        );
+      }
+      start += sweep;
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DonutPainter old) => !listEquals(old.fractions, fractions);
 }

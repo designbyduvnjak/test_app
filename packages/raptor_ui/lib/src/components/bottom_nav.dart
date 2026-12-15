@@ -37,6 +37,12 @@ class RaptorBottomNav extends StatelessWidget {
   /// The add menu is open: + turns into ×.
   final bool addOpen;
 
+  /// Height of the bar, without its margin.
+  static const double height = 68;
+
+  /// Space between the bar and the bottom of its slot.
+  static const double bottomMargin = 16;
+
   @override
   Widget build(BuildContext context) {
     Widget tab(RaptorTab t) => SizedBox(
@@ -67,8 +73,8 @@ class RaptorBottomNav extends StatelessWidget {
       container: true,
       explicitChildNodes: true,
       child: Container(
-        height: 68,
-        margin: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+        height: height,
+        margin: const EdgeInsets.fromLTRB(12, 0, 12, bottomMargin),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
           color: RaptorColors.bgSurface,
@@ -82,6 +88,35 @@ class RaptorBottomNav extends StatelessWidget {
           tab(RaptorTab.bills),
           tab(RaptorTab.insights),
         ]),
+      ),
+    );
+  }
+}
+
+/// Figma: Bottom fade. White gradient behind the floating bottom nav, so
+/// content scrolling under it fades out instead of colliding with it.
+class RaptorBottomFade extends StatelessWidget {
+  const RaptorBottomFade({super.key, this.height = 150});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        height: height,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: const [0, .45, 1],
+            colors: [
+              RaptorColors.bgSurface.withValues(alpha: 0),
+              RaptorColors.bgSurface.withValues(alpha: .92),
+              RaptorColors.bgSurface,
+            ],
+          ),
+        ),
       ),
     );
   }
