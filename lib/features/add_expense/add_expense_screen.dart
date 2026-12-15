@@ -215,20 +215,21 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
         onPressed: AddExpenseRules.canContinue(_fening) ? () => setState(() => _step = _Step.details) : null,
       ),
       const SizedBox(height: RaptorSpace.s12),
-      Wrap(
-        alignment: WrapAlignment.center,
-        spacing: RaptorSpace.s8,
-        runSpacing: RaptorSpace.s8,
-        children: [
-          for (final q in AddExpenseRules.quickAmounts)
-            RaptorChip(
+      // As wide as Continue: four equal chips with 8 between them.
+      Row(children: [
+        for (final (i, q) in AddExpenseRules.quickAmounts.indexed) ...[
+          if (i > 0) const SizedBox(width: RaptorSpace.s8),
+          Expanded(
+            child: RaptorChip(
               label: '$q KM',
               variant: RaptorChipVariant.box,
+              size: RaptorChipSize.large,
               selected: _amount.value == '$q',
               onTap: () => _amount.set(q),
             ),
+          ),
         ],
-      ),
+      ]),
       const SizedBox(height: RaptorSpace.s20),
       RaptorKeypad(onKey: _amount.press),
       const SizedBox(height: RaptorSpace.s24),

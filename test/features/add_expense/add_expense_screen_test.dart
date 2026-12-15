@@ -12,9 +12,9 @@ class _Spy {
   var closed = 0;
 }
 
-Future<_Spy> _pump(WidgetTester tester, {List<Member>? members, PaymentMethod method = PaymentMethod.cash}) async {
+Future<_Spy> _pump(WidgetTester tester, {List<Member>? members, PaymentMethod method = PaymentMethod.cash, Size size = const Size(390, 844)}) async {
   tester.view.devicePixelRatio = 1;
-  tester.view.physicalSize = const Size(390, 844);
+  tester.view.physicalSize = size;
   addTearDown(tester.view.reset);
   final spy = _Spy();
   await tester.pumpWidget(MaterialApp(
@@ -69,6 +69,19 @@ void main() {
     await tester.pump();
     expect(_amount(tester), '10');
     expect(tester.widget<RaptorChip>(find.widgetWithText(RaptorChip, '10 KM')).selected, isTrue);
+  });
+
+  testWidgets('quick amounts are large and span the width of Continue', (tester) async {
+    for (final size in const [Size(390, 844), Size(320, 640)]) {
+      await _pump(tester, size: size);
+      final button = tester.getRect(find.widgetWithText(RaptorButton, 'Continue'));
+      final chips = find.byType(RaptorChip).evaluate().map((e) => tester.getRect(find.byWidget(e.widget))).toList();
+      expect(chips, hasLength(4));
+      expect(chips.first.left, button.left, reason: '$size');
+      expect(chips.last.right, moreOrLessEquals(button.right), reason: '$size');
+      expect(chips.map((r) => r.height).toSet(), {RaptorSize.controlMd}, reason: '$size');
+      expect(chips.map((r) => r.width.round()).toSet(), hasLength(1), reason: 'equal widths at $size');
+    }
   });
 
   testWidgets('step 1 starts on the last method, the current user and today', (tester) async {
