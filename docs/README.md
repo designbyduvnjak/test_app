@@ -12,6 +12,11 @@ and the component library in code.
 
 Subfolders are fine, for example `docs/components/` or `docs/guidelines/`.
 
+## Design files
+
+- **Figma:** [RAPTOR 🔥](https://www.figma.com/design/lSfgOKMDfLw3gj8p5CNlAB/RAPTOR-%F0%9F%94%A5?node-id=118-67&t=9eUrQSsggeOrcZVc-1) (app screens, foundations and components)
+- **Product requirements:** [Raptor-PRD.md](Raptor-PRD.md)
+
 ## How git treats this folder
 
 Everything in `docs/` is saved with each commit and uploaded to GitHub,
