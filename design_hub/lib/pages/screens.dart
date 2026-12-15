@@ -142,8 +142,11 @@ class _AddAmountState extends State<_AddAmount> {
             RaptorSegmentedControl(pill: true, segments: const {'z': 'Zejneba', 'a': 'Amer'}, value: _who, onChanged: (v) => setState(() => _who = v)),
           ]),
           const Spacer(),
-          Wrap(spacing: 8, children: [
-            for (final q in [5, 10, 20, 50]) RaptorChip(label: '$q KM', variant: RaptorChipVariant.box, onTap: () => _amount.set(q)),
+          Row(children: [
+            for (final (i, q) in [5, 10, 20, 50].indexed) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(child: RaptorChip(label: '$q KM', variant: RaptorChipVariant.box, size: RaptorChipSize.large, onTap: () => _amount.set(q))),
+            ],
           ]),
           const SizedBox(height: 12),
           RaptorKeypad(onKey: _amount.press),

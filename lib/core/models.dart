@@ -44,6 +44,7 @@ class Expense {
     required this.method,
     required this.paidBy,
     required this.date,
+    this.description,
   });
 
   final String id;
@@ -53,6 +54,9 @@ class Expense {
   final PaymentMethod method;
   final Member paidBy;
   final DateTime date;
+
+  /// What was bought, e.g. "Milk, bread, chicken". Optional (PRD ADD-5).
+  final String? description;
 }
 
 class Bill {

@@ -37,6 +37,7 @@ class RaptorAmountController extends ValueNotifier<String> {
 }
 
 /// Figma: Add expense · Step 1 amount. Large number, blue caret, KM after it.
+/// A long amount that doesn't fit the width shrinks, so it never overflows.
 class RaptorAmountDisplay extends StatefulWidget {
   const RaptorAmountDisplay({super.key, required this.value, this.showCaret = true, this.error, this.currency = 'KM'});
 
@@ -80,24 +81,27 @@ class _RaptorAmountDisplayState extends State<RaptorAmountDisplay> {
       value: '$spoken ${widget.currency}',
       liveRegion: true,
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(empty ? '0' : widget.value, style: RaptorText.amount.copyWith(color: color, fontFeatures: const [FontFeature.tabularFigures()])),
-            if (widget.showCaret)
-              Padding(
-                padding: const EdgeInsets.only(left: 2, right: 2, bottom: 4),
-                child: Opacity(
-                  opacity: _caretOn ? 1 : 0,
-                  child: Container(width: 2, height: 52, color: RaptorColors.borderFocus),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(empty ? '0' : widget.value, style: RaptorText.amount.copyWith(color: color, fontFeatures: const [FontFeature.tabularFigures()])),
+              if (widget.showCaret)
+                Padding(
+                  padding: const EdgeInsets.only(left: 2, right: 2, bottom: 4),
+                  child: Opacity(
+                    opacity: _caretOn ? 1 : 0,
+                    child: Container(width: 2, height: 66, color: RaptorColors.borderFocus),
+                  ),
                 ),
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 9),
+                child: Text(widget.currency, style: RaptorText.subheadline.copyWith(color: RaptorColors.textTertiary)),
               ),
-            Padding(
-              padding: const EdgeInsets.only(left: 4, bottom: 6),
-              child: Text(widget.currency, style: RaptorText.subheadline.copyWith(color: RaptorColors.textTertiary)),
-            ),
-          ],
+            ],
+          ),
         ),
         if (widget.error != null) ...[
           const SizedBox(height: RaptorSpace.s8),

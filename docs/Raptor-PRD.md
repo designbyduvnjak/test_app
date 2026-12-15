@@ -4,7 +4,7 @@
 |---|---|
 | **Product** | Raptor — household expense tracker (iOS and Android) |
 | **Document owner** | Zejneba Duvnjak-Beso (Product Design) |
-| **Status** | Living document, v1.2 |
+| **Status** | Living document, v1.3 |
 | **Last updated** | 15 December 2026 |
 | **Based on** | MVP Scope v0.1 (25 Nov 2026), Figma file “RAPTOR 🔥” (App screens, Foundations, Components) |
 | **Build** | Flutter, single codebase for iOS and Android |
@@ -135,8 +135,8 @@ Priority: **P0** = must have for MVP, **P1** = should have, **P2** = nice to hav
 | ADD-2 | Step 1 toggles: **Paid with** (Cash / Card) and **Paid by** (household members). Defaults: last used method, current user. | P0 |
 | ADD-3 | Date defaults to today; a “Today” button in the top bar opens a date picker (past dates only). | P0 |
 | ADD-4 | “Continue” is disabled while the amount is 0. | P0 |
-| ADD-5 | **Step 2 – Enter details**: store name (required), description (optional), category (required, one of 11, chips with icons). | P0 |
-| ADD-6 | **Step 3 – Saved**: confirmation; the expense appears on Home and in Expenses immediately. | P0 |
+| ADD-5 | **Step 2 – Enter details**: store name (required), description (optional), category (required, chips with icons; the first one starts selected). Bills is offered only when bills are included in spending (§7.2), so 11 or 10 categories. | P0 |
+| ADD-6 | **Step 3 – Saved**: the expense shows as a receipt over Home. After a moment (or on tap) it tears along its perforation: the top half flies into Spent so far, which counts up to the new total, and the rest falls away. The expense then shows on Home and in Expenses. With a screen reader on, the receipt stays until tapped; with reduced motion, it fades instead. | P0 |
 | ADD-7 | Store name suggestions from previous expenses; picking one pre-selects its last category. | P1 |
 | ADD-8 | Amount over the remaining plan shows a warning but never blocks saving. | P1 |
 
@@ -240,7 +240,7 @@ Priority: **P0** = must have for MVP, **P1** = should have, **P2** = nice to hav
 
 ### 7.2 Bills included vs excluded
 - **Included**: paid bills count towards Spent so far and reduce Left.
-- **Excluded**: bills don’t change the Home numbers; they are tracked only on the Bills screen.
+- **Excluded**: bills don’t change the Home numbers; they are tracked only on the Bills screen, and Bills can’t be picked as an expense category.
 - Insights “Everyday spending” always excludes bills.
 
 ### 7.3 Money handling
@@ -341,6 +341,8 @@ Every product decision made while building goes here, newest first, and the affe
 
 | Date | Decision | Sections changed |
 |---|---|---|
+| 15 Dec 2026 | Add expense step 3: the saved receipt tears and its top half flies into Spent so far on Home. | §6.5 |
+| 15 Dec 2026 | Bills is an expense category only when bills are included in spending. | §6.5, §7.2 |
 | 15 Dec 2026 | Home also shows Bills and Where your money went, as designed in Figma (Home / Default / Full page). | §6.4 |
 | 14 Dec 2026 | Scan receipt moves from V1 into the MVP. | §5, §6.4, §6.6, §11, §12, §13 |
 | 14 Dec 2026 | The design system lives in the code; the HTML file was only the starting point. | Header note, §9, §10 |
@@ -350,6 +352,7 @@ Every product decision made while building goes here, newest first, and the affe
 
 | Date | Version | Change |
 |---|---|---|
+| 15 Dec 2026 | 1.3 | Add expense: Bills category depends on the bills setting (ADD-5); step 3 receipt animation (ADD-6). |
 | 15 Dec 2026 | 1.2 | Home gets Bills and Where your money went (HOME-8, HOME-9), from Figma. |
 | 14 Dec 2026 | 1.1 | Scan receipt in MVP, design lives in code, PRD becomes a living document with a decision log. |
 | 14 Dec 2026 | 1.0 | First PRD, based on MVP Scope v0.1 and the Figma screens. |

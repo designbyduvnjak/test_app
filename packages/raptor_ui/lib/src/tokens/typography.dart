@@ -56,8 +56,9 @@ abstract final class RaptorText {
   static const caption2 = TextStyle(fontFamily: _f, package: _p, fontWeight: _m, fontSize: 11, height: 13 / 11);
   static const caption2Bold = TextStyle(fontFamily: _f, package: _p, fontWeight: _sb, fontSize: 11, height: 13 / 11);
 
-  /// Large number on Add new expense, step 1.
-  static const amount = TextStyle(fontFamily: _f, package: _p, fontWeight: _m, fontSize: 56, height: 60 / 56, letterSpacing: -1.12);
+  /// Large number on Add new expense, step 1. RaptorAmountDisplay shrinks it
+  /// to fit when a long amount is wider than the screen.
+  static const amount = TextStyle(fontFamily: _f, package: _p, fontWeight: _m, fontSize: 72, height: 76 / 72, letterSpacing: -1.44);
 
   /// Keypad digits.
   static const keypad = TextStyle(fontFamily: _f, package: _p, fontWeight: _r, fontSize: 24, height: 30 / 24);
