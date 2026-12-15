@@ -52,8 +52,9 @@ Nobody commits directly to `main` or `develop`.
      quality, reuse of existing components, and performance.
    - Feature PRs that touch UI: the designer reviews them against the
      design guidelines in `docs/`.
-5. **Merge.** Use "Squash and merge" so that `develop` gets one clean commit
-   per task, then delete the branch.
+5. **Merge.** Use "Create a merge commit", then delete the branch. `develop`
+   keeps every commit of the task, and the merge commit groups them, so the
+   history shows each task and the steps it was built in.
 6. **Release.** When `develop` has been checked on staging, open a PR from
    `develop` into `main` titled `Release vX.Y.Z`, then tag the merge.
 
