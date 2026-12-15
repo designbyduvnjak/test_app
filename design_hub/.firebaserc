@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "test-app-fdf35",
+    "testappfb": "test-app-fdf35"
+  },
+  "targets": {},
+  "etags": {}
+}

@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Design hub",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "design_hub",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "preLaunchTask": "Design hub: read history from git"
+    },
+    {
+      "name": "App",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart"
+    }
+  ]
+}
