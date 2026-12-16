@@ -1,0 +1,49 @@
+# Runs the checks from CLAUDE.md on every pull request into develop or main,
+# and on develop after each merge. A pull request should merge only when
+# this passes.
+name: Checks
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+# A new push to the same pull request cancels the run that is still going.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      # Keep this the same as the Flutter used locally (flutter --version).
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Get packages
+        run: |
+          flutter pub get
+          (cd packages/raptor_ui && flutter pub get)
+          (cd design_hub && flutter pub get)
+
+      - name: Static checks
+        run: flutter analyze
+
+      - name: App tests
+        run: flutter test
+
+      - name: Design hub tests
+        working-directory: design_hub
+        run: flutter test

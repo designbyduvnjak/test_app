@@ -18,6 +18,9 @@ Flutter and the GitHub CLI (`gh`, already logged in) are on the PATH through `~/
 | Design hub tests | `cd design_hub && flutter test` |
 | Open a pull request | `gh pr create --base develop` |
 | See open pull requests | `gh pr list` |
+| See a pull request's checks | `gh pr checks <number>` |
+
+GitHub runs static checks and both test suites on every pull request (`.github/workflows/checks.yaml`). The lint rules are Very Good Analysis; the few that are turned off, and why, are in `analysis_options.yaml`.
 
 Don't run `dart format` on whole folders. The code is written with longer lines than its default of 80, so it would rewrite almost every file. Match the style of the file you are editing.
 

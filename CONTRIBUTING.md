@@ -48,6 +48,9 @@ Nobody commits directly to `main` or `develop`.
 3. **Push the branch and open a pull request into `develop`.** Fill in the
    template, and add before/after screenshots for any visual change.
 4. **Review.**
+   - Every PR gets automatic checks on GitHub: `flutter analyze` and the app
+     and design hub tests (`.github/workflows/checks.yaml`). Fix anything
+     they flag before merging; a PR merges only when they pass.
    - Design PRs: at least one developer reviews them for implementation
      quality, reuse of existing components, and performance.
    - Feature PRs that touch UI: the designer reviews them against the
