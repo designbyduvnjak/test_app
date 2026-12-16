@@ -52,6 +52,11 @@ Nobody commits directly to `main` or `develop`.
      quality, reuse of existing components, and performance.
    - Feature PRs that touch UI: the designer reviews them against the
      design guidelines in `docs/`.
+   - CodeRabbit, an AI reviewer, also reviews PRs into `develop`. If it
+     hasn't started a few minutes after the PR opens or after a push, comment
+     `@coderabbitai review` on the PR. Fix or reply to its comments the way
+     you would a teammate's. It adds to the reviews above and doesn't replace
+     them. Its settings are in `.coderabbit.yaml`.
 5. **Merge.** Use "Create a merge commit", then delete the branch. `develop`
    keeps every commit of the task, and the merge commit groups them, so the
    history shows each task and the steps it was built in.
