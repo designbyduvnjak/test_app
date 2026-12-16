@@ -31,7 +31,7 @@ class RaptorSpendingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final left = math.max(plan - spent, 0.0);
+    final left = math.max<double>(plan - spent, 0);
     final daily = left > 0 && daysLeft > 0 ? left / daysLeft : 0.0;
     final over = spent > plan;
     String h(double v) => hidden ? '•••' : RaptorFormat.km(v);
@@ -114,8 +114,8 @@ class RaptorGaugePainter extends CustomPainter {
   /// spent / plan. Above 1 turns red.
   final double progress;
 
-  static const _start = math.pi * 1.06; // maths angle, counter-clockwise from 3 o'clock
-  static const _end = -math.pi * .06;
+  static const double _start = math.pi * 1.06; // maths angle, counter-clockwise from 3 o'clock
+  static const double _end = -math.pi * .06;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -155,7 +155,7 @@ class RaptorBillsSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final left = math.max(total - paid, 0.0);
+    final left = math.max<double>(total - paid, 0);
     final lab = RaptorText.footnote.copyWith(color: RaptorColors.textBody);
     return _SummaryShell(children: [
       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

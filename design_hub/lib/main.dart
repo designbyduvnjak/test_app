@@ -53,7 +53,7 @@ class HubShell extends StatelessWidget {
     };
     return CallbackShortcuts(
       bindings: {
-        const CharacterActivator('/'): () => SidebarState.instance.filterFocus.requestFocus(),
+        const CharacterActivator('/'): SidebarState.instance.filterFocus.requestFocus,
       },
       child: Focus(
         autofocus: true,

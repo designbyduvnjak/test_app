@@ -16,11 +16,11 @@ class BrandPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const HubSectionTitle('Logo'),
-      Wrap(spacing: 16, runSpacing: 16, children: [
-        HubStage(label: 'Lockup', width: 360, child: const RaptorLogo(height: 40)),
-        HubStage(label: 'Lockup · on Midnight', width: 360, background: RaptorBrand.midnight, child: const RaptorLogo(height: 40, color: RaptorBrand.white)),
-        HubStage(label: 'Mark · app icon', width: 172, child: const RaptorLogo(layout: RaptorLogoLayout.mark, height: 56)),
-        HubStage(label: 'Wordmark', width: 260, child: const RaptorLogo(layout: RaptorLogoLayout.wordmark, height: 32)),
+      const Wrap(spacing: 16, runSpacing: 16, children: [
+        HubStage(label: 'Lockup', width: 360, child: RaptorLogo(height: 40)),
+        HubStage(label: 'Lockup · on Midnight', width: 360, background: RaptorBrand.midnight, child: RaptorLogo(height: 40, color: RaptorBrand.white)),
+        HubStage(label: 'Mark · app icon', width: 172, child: RaptorLogo(layout: RaptorLogoLayout.mark, height: 56)),
+        HubStage(label: 'Wordmark', width: 260, child: RaptorLogo(layout: RaptorLogoLayout.wordmark, height: 32)),
       ]),
       const HubSectionTitle('Brand colours'),
       Wrap(spacing: 12, runSpacing: 12, children: [for (final t in RaptorBrand.core) ColorSwatchCard(token: t)]),

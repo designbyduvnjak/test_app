@@ -39,7 +39,7 @@ class HubSidebar extends StatefulWidget {
 }
 
 class _HubSidebarState extends State<HubSidebar> {
-  final s = SidebarState.instance;
+  final SidebarState s = SidebarState.instance;
 
   @override
   void initState() {
@@ -124,7 +124,7 @@ class _HubSidebarState extends State<HubSidebar> {
         Padding(
           padding: const EdgeInsets.fromLTRB(14, 18, 14, 4),
           child: CallbackShortcuts(
-            bindings: {const SingleActivator(LogicalKeyboardKey.escape): () => s.filter.clear()},
+            bindings: {const SingleActivator(LogicalKeyboardKey.escape): s.filter.clear},
             child: RaptorSearchBar(controller: s.filter, focusNode: s.filterFocus, placeholder: 'Filter  ( / )', onFilterTap: null),
           ),
         ),

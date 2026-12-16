@@ -14,7 +14,7 @@ final feedbackEntries = <HubEntry>[
     id: 'toast',
     name: 'Toast',
     codeName: 'RaptorToast',
-    sourcePaths: ['$_c/toast.dart'],
+    sourcePaths: const ['$_c/toast.dart'],
     examples: [
       HubExample('With Undo', (_) => const RaptorToast(message: 'Item removed', actionLabel: 'Undo', onAction: _noop)),
       HubExample('Message only', (_) => const RaptorToast(message: 'Expense saved', icon: RaptorIcons.checkCircle)),
@@ -50,10 +50,10 @@ final feedbackEntries = <HubEntry>[
     id: 'totals-notice',
     name: 'Totals notice',
     codeName: 'RaptorTotalsNotice',
-    sourcePaths: ['$_c/totals_notice.dart'],
+    sourcePaths: const ['$_c/totals_notice.dart'],
     examples: [
       HubExample('Items less than paid', (_) => const RaptorTotalsNotice(itemsTotal: 22.10, amountPaid: 24.50, onUseItemsTotal: _noop), wide: true),
-      HubExample('Items more than paid', (_) => const RaptorTotalsNotice(itemsTotal: 26.00, amountPaid: 24.50, onUseItemsTotal: _noop), wide: true),
+      HubExample('Items more than paid', (_) => const RaptorTotalsNotice(itemsTotal: 26, amountPaid: 24.50, onUseItemsTotal: _noop), wide: true),
     ],
     playground: (context, k) {
       final itemsTotal = k.number('Items total', 22.1, max: 100);
@@ -75,7 +75,7 @@ final feedbackEntries = <HubEntry>[
     id: 'sheet',
     name: 'Bottom sheet',
     codeName: 'RaptorSheet',
-    sourcePaths: ['$_c/sheet.dart'],
+    sourcePaths: const ['$_c/sheet.dart'],
     examples: [
       HubExample(
         'Filters',
@@ -129,7 +129,7 @@ final feedbackEntries = <HubEntry>[
     id: 'dialog',
     name: 'Dialog',
     codeName: 'RaptorConfirmSheet',
-    sourcePaths: ['$_c/dialog.dart'],
+    sourcePaths: const ['$_c/dialog.dart'],
     examples: [
       HubExample(
         'Discard changes',
@@ -215,7 +215,7 @@ final navigationEntries = <HubEntry>[
     id: 'bottom-nav',
     name: 'Bottom navigation',
     codeName: 'RaptorBottomNav',
-    sourcePaths: ['$_c/bottom_nav.dart'],
+    sourcePaths: const ['$_c/bottom_nav.dart'],
     examples: [
       HubExample(
         'Try it',
@@ -239,7 +239,7 @@ final navigationEntries = <HubEntry>[
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Column(children: [
                   RaptorExpenseRow(category: RaptorCategory.groceries, title: 'Bingo', person: 'Amer', method: 'Card', amount: 52.30, time: 'Yesterday, 19:12', showDivider: false),
-                  RaptorExpenseRow(category: RaptorCategory.eatingOut, title: 'Restoran Kibe', person: 'Zejneba', method: 'Card', amount: 46.00, time: 'Yesterday, 13:30', showDivider: false),
+                  RaptorExpenseRow(category: RaptorCategory.eatingOut, title: 'Restoran Kibe', person: 'Zejneba', method: 'Card', amount: 46, time: 'Yesterday, 13:30', showDivider: false),
                 ]),
               ),
             ),
@@ -271,7 +271,7 @@ final navigationEntries = <HubEntry>[
     id: 'top-bar',
     name: 'Top bar',
     codeName: 'RaptorTopBar',
-    sourcePaths: ['$_c/top_bar.dart'],
+    sourcePaths: const ['$_c/top_bar.dart'],
     examples: [
       HubExample('Home', (_) => const Phone(child: RaptorTopBar(subtitle: 'Your household', title: 'Sunday, 29 November', profileInitial: 'Z', onProfile: _noop, onNotifications: _noop)), wide: true),
       HubExample('Tab screen', (_) => const Phone(child: RaptorTopBar(subtitle: 'November 2026', title: 'Bills', profileInitial: 'Z', hasNotifications: true, onProfile: _noop, onNotifications: _noop)), wide: true),

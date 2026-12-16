@@ -30,27 +30,6 @@ class HomeSlice {
 /// Everything Home shows, worked out from the household's data.
 /// Calculations follow PRD §7.1 and §7.2.
 class HomeSummary {
-  HomeSummary._({
-    required this.today,
-    required this.plan,
-    required this.spent,
-    required this.daysToGo,
-    required this.recent,
-    required this.bills,
-    required this.breakdown,
-  });
-
-  /// Latest purchases shown on Home.
-  // TODO(product): Figma shows 5. Confirm the count.
-  static const recentCount = 5;
-
-  /// Unpaid bills shown before the latest paid one.
-  // TODO(product): Figma shows 3 unpaid + 1 paid. Confirm the limit.
-  static const unpaidBillCount = 3;
-
-  /// Slices in "Where your money went"; the last one groups the rest.
-  static const sliceCount = 5;
-
   factory HomeSummary.compute({
     required DateTime now,
     required Household household,
@@ -83,6 +62,27 @@ class HomeSummary {
     );
   }
 
+  HomeSummary._({
+    required this.today,
+    required this.plan,
+    required this.spent,
+    required this.daysToGo,
+    required this.recent,
+    required this.bills,
+    required this.breakdown,
+  });
+
+  /// Latest purchases shown on Home.
+  // TODO(product): Figma shows 5. Confirm the count.
+  static const recentCount = 5;
+
+  /// Unpaid bills shown before the latest paid one.
+  // TODO(product): Figma shows 3 unpaid + 1 paid. Confirm the limit.
+  static const unpaidBillCount = 3;
+
+  /// Slices in "Where your money went"; the last one groups the rest.
+  static const sliceCount = 5;
+
   final DateTime today;
   final Fening plan;
 
@@ -111,10 +111,10 @@ class HomeSummary {
 
     final unpaid = [
       for (final b in bills.where((b) => !b.isPaid))
-        if (daysFromToday(b.dueDate) case final days?)
-          days < 0 ? HomeBill(b, RaptorBillStatus.overdue, -days) : HomeBill(b, RaptorBillStatus.comingUp, days)
-        else
-          HomeBill(b, RaptorBillStatus.comingUp, null),
+        switch (daysFromToday(b.dueDate)) {
+          final days? when days < 0 => HomeBill(b, RaptorBillStatus.overdue, -days),
+          final days => HomeBill(b, RaptorBillStatus.comingUp, days),
+        },
     ]..sort((a, b) {
         // Overdue first, then by due date (no date last), then by name.
         final rank = _rank(a).compareTo(_rank(b));

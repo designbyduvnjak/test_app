@@ -17,7 +17,7 @@ List<RaptorDropdownOption<RaptorCategory>> get _categoryOptions => [
 /// The category a screen keeps, for the Dropdown and Category picker code.
 final _category = CodeState('category', dartType: 'RaptorCategory', dart: P.enumRaw('RaptorCategory', RaptorCategory.groceries), js: 'groceries');
 
-final _paidWith = [
+final List<RaptorDropdownOption<String>> _paidWith = [
   const RaptorDropdownOption(value: 'Cash', label: 'Cash', leading: RaptorIcon(RaptorIcons.cash, size: 20)),
   const RaptorDropdownOption(value: 'Card', label: 'Card', leading: RaptorIcon(RaptorIcons.card, size: 20)),
 ];
@@ -49,7 +49,7 @@ final formEntries = <HubEntry>[
     id: 'text-field',
     name: 'Input',
     codeName: 'RaptorInput',
-    sourcePaths: ['$_c/input.dart'],
+    sourcePaths: const ['$_c/input.dart'],
     examples: [
       HubExample('Empty', (_) => const Phone(width: 343, child: RaptorInput(label: 'Store', placeholder: 'e.g. Bingo'))),
       HubExample('Filled', (_) => const Phone(width: 343, child: RaptorInput(label: 'Store', initialValue: 'Pekara Pongo'))),
@@ -102,7 +102,7 @@ final formEntries = <HubEntry>[
     id: 'amount',
     name: 'Amount input',
     codeName: 'RaptorAmountDisplay',
-    sourcePaths: ['$_c/amount_input.dart'],
+    sourcePaths: const ['$_c/amount_input.dart'],
     examples: [
       HubExample('Empty', (_) => const RaptorAmountDisplay(value: '')),
       HubExample('Typed', (_) => const RaptorAmountDisplay(value: '24.5')),
@@ -138,7 +138,7 @@ final formEntries = <HubEntry>[
     id: 'search',
     name: 'Search bar',
     codeName: 'RaptorSearchBar',
-    sourcePaths: ['$_c/search_bar.dart'],
+    sourcePaths: const ['$_c/search_bar.dart'],
     examples: [
       HubExample('Default', (_) => const Phone(child: RaptorSearchBar(onFilterTap: _noop)), wide: true),
       HubExample('Filters applied', (_) => const Phone(child: RaptorSearchBar(filterCount: 2, onFilterTap: _noop)), wide: true),
@@ -160,7 +160,7 @@ final formEntries = <HubEntry>[
     id: 'select',
     name: 'Dropdown',
     codeName: 'RaptorDropdown',
-    sourcePaths: ['$_c/dropdown.dart'],
+    sourcePaths: const ['$_c/dropdown.dart'],
     examples: [
       HubExample('Category', (_) => Phone(width: 343, child: StateDemo<RaptorCategory?>(RaptorCategory.groceries, (c, v, set) => RaptorDropdown<RaptorCategory>(label: 'Category', options: _categoryOptions, value: v, onChanged: set))), height: 380),
       HubExample('Paid with', (_) => Phone(width: 343, child: StateDemo<String?>('Cash', (c, v, set) => RaptorDropdown<String>(label: 'Paid with', options: _paidWith, value: v, onChanged: set))), height: 200),
@@ -216,7 +216,7 @@ final formEntries = <HubEntry>[
     id: 'category-picker',
     name: 'Category picker',
     codeName: 'RaptorCategoryPicker',
-    sourcePaths: ['$_c/category_picker.dart', '$_c/category_tile.dart'],
+    sourcePaths: const ['$_c/category_picker.dart', '$_c/category_tile.dart'],
     examples: [
       HubExample('Chips · Add new expense', (_) => Phone(child: StateDemo(RaptorCategory.groceries, (c, v, set) => RaptorCategoryPicker(value: v, onChanged: set))), wide: true),
       HubExample('Tiles · onboarding', (_) => Phone(child: StateDemo(RaptorCategory.groceries, (c, v, set) => RaptorCategoryPicker(value: v, onChanged: set, layout: RaptorCategoryPickerLayout.tiles))), wide: true, note: 'Category Tile 48'),
@@ -238,7 +238,7 @@ final formEntries = <HubEntry>[
     id: 'category-chip',
     name: 'Chip',
     codeName: 'RaptorChip',
-    sourcePaths: ['$_c/chip.dart'],
+    sourcePaths: const ['$_c/chip.dart'],
     examples: [
       HubExample('Default', (_) => const RaptorChip(label: 'Groceries', onTap: _noop)),
       HubExample('Active', (_) => const RaptorChip(label: 'All', selected: true, onTap: _noop), note: 'Black'),
@@ -303,7 +303,7 @@ final formEntries = <HubEntry>[
     id: 'segmented',
     name: 'Segmented control',
     codeName: 'RaptorSegmentedControl',
-    sourcePaths: ['$_c/segmented_control.dart'],
+    sourcePaths: const ['$_c/segmented_control.dart'],
     examples: [
       HubExample('Insights period', (_) => StateDemo('week', (c, v, set) => RaptorSegmentedControl(segments: const {'week': 'Last 7 days', 'month': 'This month'}, value: v, onChanged: set))),
       HubExample('Pill · Cash or Card', (_) => StateDemo('cash', (c, v, set) => RaptorSegmentedControl(pill: true, segments: const {'cash': 'Cash', 'card': 'Card'}, value: v, onChanged: set))),
@@ -337,13 +337,13 @@ final formEntries = <HubEntry>[
     id: 'receipt-item',
     name: 'Receipt item',
     codeName: 'RaptorReceiptItem',
-    sourcePaths: ['$_c/receipt_item.dart'],
+    sourcePaths: const ['$_c/receipt_item.dart'],
     examples: [
       HubExample(
         'Receipt box',
         (_) => const RaptorReceiptBox(children: [
           RaptorReceiptItem(name: 'Milk 2.8% 1L', total: 1.89),
-          RaptorReceiptItem(name: 'Bananas', total: 2.37, quantity: 1.185, unit: 'kg', unitPrice: 2.0),
+          RaptorReceiptItem(name: 'Bananas', total: 2.37, quantity: 1.185, unit: 'kg', unitPrice: 2),
           RaptorReceiptItem(name: 'Bread', total: 2.40, quantity: 2, unitPrice: 1.2),
         ]),
         wide: true,
@@ -367,7 +367,7 @@ final formEntries = <HubEntry>[
     id: 'item-row',
     name: 'Item rows',
     codeName: 'RaptorItemRow',
-    sourcePaths: ['$_c/item_row.dart'],
+    sourcePaths: const ['$_c/item_row.dart'],
     examples: [
       HubExample('Inline', (_) => Phone(width: 326, child: StateDemo(const RaptorItemData(name: 'Milk 2.8% 1L', quantity: 2, price: 1.89), (c, v, set) => RaptorItemRow(item: v, onChanged: set, onRemove: _noop))), wide: true),
       HubExample('Missing price', (_) => Phone(width: 326, child: StateDemo(const RaptorItemData(name: 'Bread'), (c, v, set) => RaptorItemRow(item: v, onChanged: set, onRemove: _noop))), wide: true, note: 'Error until a price is added'),

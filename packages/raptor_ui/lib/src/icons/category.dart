@@ -20,7 +20,7 @@ enum RaptorCategory {
   fun('Fun', 'cat/fun', Color(0xFF3F6E5A), Color(0xFF78A68F)),
   other('Other', 'cat/other', Color(0xFF8A9098), Color(0xFFB8BDC3));
 
-  const RaptorCategory(this.label, this.token, this.base, this.blob);
+  RaptorCategory(this.label, this.token, this.base, this.blob);
 
   final String label;
 

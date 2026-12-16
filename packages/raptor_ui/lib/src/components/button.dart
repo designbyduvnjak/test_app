@@ -30,7 +30,7 @@ enum RaptorButtonSize {
   /// 32 high. Rows and cards. Keeps a 44 px hit area.
   small(RaptorSize.controlSm, 12, 16);
 
-  const RaptorButtonSize(this.height, this.padding, this.iconSize);
+  RaptorButtonSize(this.height, this.padding, this.iconSize);
   final double height, padding, iconSize;
 }
 

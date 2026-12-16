@@ -233,7 +233,7 @@ class RaptorPopover extends StatefulWidget {
 class _RaptorPopoverState extends State<RaptorPopover> {
   final _controller = OverlayPortalController();
   final _link = LayerLink();
-  final _anchorKey = GlobalKey();
+  final GlobalKey<State<StatefulWidget>> _anchorKey = GlobalKey();
 
   @override
   void initState() {

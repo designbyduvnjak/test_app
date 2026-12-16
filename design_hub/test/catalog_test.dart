@@ -98,7 +98,7 @@ void main() {
             reason: 'A knob read inside a builder (StateDemo …) never shows in the panel. Read it at the top of the playground.');
         expect(k.snippet, isNotNull, reason: 'Call k.code(...) in the ${e.id} playground');
         for (final lang in CodeLang.values) {
-          expect(k.snippet!.render(lang), contains(e.codeName!), reason: '${lang.label} code for ${e.id}');
+          expect(k.snippet!.render(lang), contains(e.codeName), reason: '${lang.label} code for ${e.id}');
         }
       });
     }

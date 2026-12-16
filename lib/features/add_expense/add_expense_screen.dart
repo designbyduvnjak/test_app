@@ -64,12 +64,12 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   final _note = TextEditingController();
   final _noteFocus = FocusNode();
 
-  var _step = _Step.amount;
+  _Step _step = _Step.amount;
   var _saving = false;
-  late var _method = widget.method;
-  late var _paidBy = widget.currentUser;
-  late var _day = DateUtils.dateOnly(widget.now);
-  late var _category = widget.categories.first;
+  late PaymentMethod _method = widget.method;
+  late Member _paidBy = widget.currentUser;
+  late DateTime _day = DateUtils.dateOnly(widget.now);
+  late RaptorCategory _category = widget.categories.first;
 
   Fening get _fening => AddExpenseRules.parseAmount(_amount.value);
 

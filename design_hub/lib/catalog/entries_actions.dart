@@ -10,7 +10,7 @@ const _c = 'packages/raptor_ui/lib/src/components';
 void _noop() {}
 
 /// Icon button choices, with the label a screen reader says.
-const _iconButtonIcons = [
+const List<(RaptorIconData, String)> _iconButtonIcons = [
   (RaptorIcons.bell, 'Notifications'),
   (RaptorIcons.chevronLeft, 'Back'),
   (RaptorIcons.x, 'Close'),
@@ -23,7 +23,7 @@ final actionEntries = <HubEntry>[
     id: 'button',
     name: 'Button',
     codeName: 'RaptorButton',
-    sourcePaths: ['$_c/button.dart'],
+    sourcePaths: const ['$_c/button.dart'],
     examples: [
       HubExample('Primary', (_) => const RaptorButton(label: 'Save expense', onPressed: _noop)),
       HubExample('Secondary', (_) => const RaptorButton(label: 'Keep editing', variant: RaptorButtonVariant.secondary, onPressed: _noop)),
@@ -71,7 +71,7 @@ final actionEntries = <HubEntry>[
     id: 'icon-button',
     name: 'Icon button',
     codeName: 'RaptorIconButton',
-    sourcePaths: ['$_c/icon_button.dart'],
+    sourcePaths: const ['$_c/icon_button.dart'],
     examples: [
       HubExample('Outline · profile', (_) => const RaptorIconButton(semanticLabel: 'Profile', initial: 'Z', onPressed: _noop)),
       HubExample('Outline · notifications', (_) => const RaptorIconButton(semanticLabel: 'Notifications', icon: RaptorIcons.bell, badge: true, onPressed: _noop), note: 'Badge is extended'),
@@ -101,7 +101,7 @@ final actionEntries = <HubEntry>[
     id: 'fab',
     name: 'Add button',
     codeName: 'RaptorAddButton',
-    sourcePaths: ['$_c/add_button.dart'],
+    sourcePaths: const ['$_c/add_button.dart'],
     examples: [
       HubExample('Closed', (_) => const RaptorAddButton(onPressed: _noop)),
       HubExample('Open', (_) => const RaptorAddButton(onPressed: _noop, open: true), note: '+ turns into ×'),
@@ -148,7 +148,7 @@ final actionEntries = <HubEntry>[
     id: 'menu',
     name: 'Menu',
     codeName: 'RaptorMenu',
-    sourcePaths: ['$_c/menu.dart'],
+    sourcePaths: const ['$_c/menu.dart'],
     examples: [
       HubExample(
         'Expense preview',

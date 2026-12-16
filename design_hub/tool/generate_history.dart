@@ -63,8 +63,9 @@ Future<void> main(List<String> args) async {
     'commits': commits,
     'uncommitted': uncommitted,
   };
-  final out = File(_out)..createSync(recursive: true);
-  out.writeAsStringSync(const JsonEncoder.withIndent(' ').convert(json));
+  File(_out)
+    ..createSync(recursive: true)
+    ..writeAsStringSync(const JsonEncoder.withIndent(' ').convert(json));
   stdout.writeln('History: ${commits.length} commits, ${uncommitted.length} uncommitted files → $_out');
 }
 
@@ -72,7 +73,7 @@ Future<String?> _repoUrl(String root) async {
   try {
     var url = (await _git(['remote', 'get-url', 'origin'], cwd: root)).trim();
     url = url.replaceFirst(RegExp(r'^git@github\.com:'), 'https://github.com/').replaceFirst(RegExp(r'\.git$'), '');
-    url = url.replaceFirst(RegExp(r'https://[^@/]+@'), 'https://'); // drop credentials if any
+    url = url.replaceFirst(RegExp('https://[^@/]+@'), 'https://'); // drop credentials if any
     return url.isEmpty ? null : url;
   } on ProcessException {
     // No git, or no origin remote: the hub links nothing.

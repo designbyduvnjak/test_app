@@ -49,7 +49,7 @@ enum HubSection {
   components('Components'),
   patterns('Patterns');
 
-  const HubSection(this.label);
+  HubSection(this.label);
   final String label;
 }
 

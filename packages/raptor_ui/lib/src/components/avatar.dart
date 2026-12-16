@@ -14,7 +14,7 @@ enum RaptorAvatarSize {
   /// Extended: profile.
   large(56);
 
-  const RaptorAvatarSize(this.size);
+  RaptorAvatarSize(this.size);
   final double size;
 }
 
@@ -25,7 +25,7 @@ enum RaptorAvatarTone {
   grey(RaptorColors.bgSubtle, RaptorColors.textPrimary),
   midnight(RaptorBrand.midnight, RaptorColors.textInverse);
 
-  const RaptorAvatarTone(this.background, this.foreground);
+  RaptorAvatarTone(this.background, this.foreground);
   final Color background, foreground;
 }
 

@@ -40,7 +40,7 @@ Future<void> _type(WidgetTester tester, String keys) async {
 }
 
 /// The toggles are generic, so match them by type check.
-final _toggles = find.byWidgetPredicate((w) => w is RaptorSegmentedControl);
+final Finder _toggles = find.byWidgetPredicate((w) => w is RaptorSegmentedControl);
 
 String _amount(WidgetTester tester) => tester.widget<RaptorAmountDisplay>(find.byType(RaptorAmountDisplay)).value;
 bool _enabled(WidgetTester tester, String label) => tester.widget<RaptorButton>(find.widgetWithText(RaptorButton, label)).onPressed != null;

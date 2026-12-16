@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../icons/raptor_icons.dart';
 import '../tokens/colors.dart';
 import '../tokens/layout.dart';
 import '../tokens/typography.dart';
 import 'icon_button.dart';
-import '../icons/raptor_icons.dart';
 
 /// Figma: Sheet Header. Grabber, title left (Headline 17), plain X right.
 class RaptorSheetHeader extends StatelessWidget {
@@ -50,7 +50,7 @@ class RaptorSheetHeader extends StatelessWidget {
 
 /// Figma: Bottom sheet. White, top radius 28, padding 8 / 16 / 24.
 class RaptorSheet extends StatelessWidget {
-  const RaptorSheet({super.key, this.title, required this.child, this.onClose});
+  const RaptorSheet({super.key, required this.child, this.title, this.onClose});
 
   final String? title;
   final Widget child;
@@ -74,7 +74,7 @@ class RaptorSheet extends StatelessWidget {
 }
 
 /// Opens a Raptor bottom sheet over a dimmed screen.
-Future<T?> showRaptorSheet<T>(BuildContext context, {String? title, required WidgetBuilder builder}) {
+Future<T?> showRaptorSheet<T>(BuildContext context, {required WidgetBuilder builder, String? title}) {
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,

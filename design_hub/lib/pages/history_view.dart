@@ -28,7 +28,7 @@ class HistoryMissing extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('History isn’t loaded yet', style: Hub.label.copyWith(fontSize: 15)),
         const SizedBox(height: 6),
-        Text(
+        const Text(
           'The history comes from git. Start the hub with the “Design hub” launch configuration or run_hub.sh; both read the git log first. Or run this in design_hub/:',
           style: Hub.body,
         ),
@@ -164,7 +164,7 @@ class ComponentHistory extends StatelessWidget {
         CommitList(commits: commits, history: h),
       ],
       const SizedBox(height: 16),
-      Text(
+      const Text(
         'Link a change to a ticket by writing its number in the commit message: #12 for a GitHub issue or pull request, or a key like RAP-42.',
         style: Hub.small,
       ),

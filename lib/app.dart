@@ -19,13 +19,13 @@ class RaptorApp extends StatefulWidget {
 class _RaptorAppState extends State<RaptorApp> {
   // TODO(product): read from and save to the local database once it exists
   // (milestone 1). Until then new expenses last until the app closes.
-  final _expenses = [...DemoData.expenses];
+  final List<Expense> _expenses = [...DemoData.expenses];
 
   /// The current user. The demo date matches Figma.
-  static const _me = DemoData.zejneba;
-  static final _now = DemoData.now;
+  static const Member _me = DemoData.zejneba;
+  static final DateTime _now = DemoData.now;
 
-  final _spentTarget = GlobalKey();
+  final GlobalKey<State<StatefulWidget>> _spentTarget = GlobalKey();
 
   @override
   Widget build(BuildContext context) {

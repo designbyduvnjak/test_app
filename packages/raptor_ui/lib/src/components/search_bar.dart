@@ -36,8 +36,8 @@ class RaptorSearchBar extends StatefulWidget {
 }
 
 class _RaptorSearchBarState extends State<RaptorSearchBar> {
-  late final _controller = widget.controller ?? TextEditingController();
-  late final _focus = widget.focusNode ?? FocusNode();
+  late final TextEditingController _controller = widget.controller ?? TextEditingController();
+  late final FocusNode _focus = widget.focusNode ?? FocusNode();
 
   @override
   void initState() {

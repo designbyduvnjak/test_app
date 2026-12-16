@@ -26,7 +26,7 @@ enum RaptorIconButtonSize {
   medium(44, 20),
   large(56, 24);
 
-  const RaptorIconButtonSize(this.box, this.icon);
+  RaptorIconButtonSize(this.box, this.icon);
   final double box, icon;
 }
 
@@ -41,7 +41,7 @@ class RaptorIconButton extends StatelessWidget {
     this.variant = RaptorIconButtonVariant.outline,
     this.size = RaptorIconButtonSize.medium,
     this.badge = false,
-  }) : assert(icon != null || initial != null);
+  }) : assert(icon != null || initial != null, 'Give the button an icon or an initial.');
 
   /// Required: icon-only buttons need an accessible name.
   final String semanticLabel;

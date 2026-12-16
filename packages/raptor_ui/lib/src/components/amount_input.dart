@@ -12,6 +12,8 @@ import '../tokens/typography.dart';
 /// Holds what was typed on the keypad, as text ("24.5").
 /// Dot for decimals, max 2 decimals, max 7 integer digits.
 class RaptorAmountController extends ValueNotifier<String> {
+  // ValueNotifier calls its parameter _value, a private name this one can't share.
+  // ignore: matching_super_parameters
   RaptorAmountController([super.value = '']);
 
   double get amount => double.tryParse(value) ?? 0;

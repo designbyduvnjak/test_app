@@ -95,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final safeBottom = MediaQuery.paddingOf(context).bottom;
     // Lift the nav off the edge only as far as the home indicator needs.
-    final navLift = math.max(0.0, safeBottom - _navIntoInset - RaptorBottomNav.bottomMargin);
+    final navLift = math.max<double>(0, safeBottom - _navIntoInset - RaptorBottomNav.bottomMargin);
     final navTop = navLift + RaptorBottomNav.bottomMargin + RaptorBottomNav.height;
 
     return PopScope(
@@ -157,7 +157,7 @@ class _HomeContent extends StatelessWidget {
 
   /// Where RaptorSpendingCard draws the "Spent so far" amount: its 20 top
   /// padding, the readout's 100 and the 18 px label above the amount.
-  static const _spentTop = 20.0 + 100 + 18;
+  static const double _spentTop = 20.0 + 100 + 18;
 
   @override
   Widget build(BuildContext context) {
@@ -266,7 +266,7 @@ class _Section extends StatelessWidget {
 
   /// With a link, the header grows to the 44 px hit area; this much of it
   /// sits above and below the 32 px line.
-  static const _linkInset = (RaptorSize.minTarget - RaptorSize.controlSm) / 2;
+  static const double _linkInset = (RaptorSize.minTarget - RaptorSize.controlSm) / 2;
 
   @override
   Widget build(BuildContext context) {

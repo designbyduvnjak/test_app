@@ -86,7 +86,7 @@ class OverviewPage extends StatelessWidget {
         ]);
       }),
       const HubSectionTitle('Open points in Figma', description: 'Found while aligning the HTML file with Figma. The code follows what is drawn; decide these before development.'),
-      HubCard(child: HubBullets(_openPoints)),
+      const HubCard(child: HubBullets(_openPoints)),
       if (h.available && h.commits.isNotEmpty) ...[
         const HubSectionTitle('Recent changes'),
         CommitList(commits: h.commits.take(5).toList(), history: h, showComponents: true),
