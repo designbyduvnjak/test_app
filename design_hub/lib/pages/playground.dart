@@ -101,7 +101,7 @@ class _HubPlaygroundState extends State<HubPlayground> {
       BoolKnob() => Row(children: [
           Expanded(child: label),
           Switch(
-            value: v as bool,
+            value: v as bool? ?? false,
             onChanged: (x) => _set(d.label, x),
             activeTrackColor: RaptorColors.bgInverse,
             inactiveTrackColor: RaptorColors.borderDefault,
@@ -113,12 +113,12 @@ class _HubPlaygroundState extends State<HubPlayground> {
       TextKnob() => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           label,
           const SizedBox(height: 4),
-          _TextKnobField(value: v as String, onChanged: (x) => _set(d.label, x)),
+          _TextKnobField(value: v as String? ?? '', onChanged: (x) => _set(d.label, x)),
         ]),
       NumberKnob(:final min, :final max, :final divisions) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [Expanded(child: label), Text((v as double).toStringAsFixed(divisions != null ? 0 : 2), style: Hub.small)]),
+          Row(children: [Expanded(child: label), Text((v as double? ?? min).toStringAsFixed(divisions != null ? 0 : 2), style: Hub.small)]),
           Slider(
-            value: v.clamp(min, max),
+            value: (v ?? min).clamp(min, max),
             min: min,
             max: max,
             divisions: divisions,

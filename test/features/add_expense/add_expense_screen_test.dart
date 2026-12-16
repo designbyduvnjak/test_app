@@ -9,7 +9,7 @@ import 'package:test_app/features/add_expense/add_expense_screen.dart';
 /// What the screen reported.
 class _Spy {
   final saved = <Expense>[];
-  var closed = 0;
+  int closed = 0;
 }
 
 Future<_Spy> _pump(WidgetTester tester, {List<Member>? members, PaymentMethod method = PaymentMethod.cash, Size size = const Size(390, 844)}) async {
@@ -86,7 +86,7 @@ void main() {
 
   testWidgets('step 1 starts on the last method, the current user and today', (tester) async {
     await _pump(tester, method: PaymentMethod.card);
-    final toggles = tester.widgetList<RaptorSegmentedControl>(_toggles).toList();
+    final toggles = tester.widgetList<RaptorSegmentedControl<Object?>>(_toggles).toList();
     expect(toggles.map((t) => t.value), [PaymentMethod.card, DemoData.zejneba.id]);
     expect(find.text('Today'), findsOneWidget);
   });

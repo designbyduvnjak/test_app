@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:raptor_ui/raptor_ui.dart';
@@ -327,7 +329,7 @@ class CopyOnTap extends StatelessWidget {
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
         onTap: () {
-          Clipboard.setData(ClipboardData(text: value));
+          unawaited(Clipboard.setData(ClipboardData(text: value)));
           showRaptorToast(context, message: 'Copied $value', duration: const Duration(milliseconds: 1500), bottom: 24);
         },
         child: Tooltip(message: 'Copy $value', child: child),

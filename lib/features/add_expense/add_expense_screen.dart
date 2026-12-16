@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -147,7 +148,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     return PopScope(
       canPop: _step == _Step.amount && !_hasInput,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _back();
+        if (!didPop) unawaited(_back());
       },
       child: Scaffold(
         backgroundColor: RaptorColors.bgSurface,

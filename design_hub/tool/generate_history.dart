@@ -44,7 +44,7 @@ Future<void> main(List<String> args) async {
   for (final file in current) {
     final hashes = (await _git(['log', '--follow', '--format=%H', '--', file], cwd: root)).split('\n').where((h) => h.isNotEmpty).toSet();
     for (final c in commits) {
-      final files = c['files'] as List<String>;
+      final files = c['files']! as List<String>;
       if (hashes.contains(c['hash']) && !files.contains(file)) files.add(file);
     }
   }
@@ -74,7 +74,8 @@ Future<String?> _repoUrl(String root) async {
     url = url.replaceFirst(RegExp(r'^git@github\.com:'), 'https://github.com/').replaceFirst(RegExp(r'\.git$'), '');
     url = url.replaceFirst(RegExp(r'https://[^@/]+@'), 'https://'); // drop credentials if any
     return url.isEmpty ? null : url;
-  } catch (_) {
+  } on ProcessException {
+    // No git, or no origin remote: the hub links nothing.
     return null;
   }
 }

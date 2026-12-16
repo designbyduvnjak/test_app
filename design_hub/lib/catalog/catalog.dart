@@ -178,23 +178,26 @@ class Knobs {
 
   T choice<T>(String label, List<T> options, {T? initial, String Function(T)? name}) {
     defs.add(ChoiceKnob(label, [for (final o in options) (o, name?.call(o) ?? _name(o))]));
-    return values.putIfAbsent(label, () => initial ?? options.first) as T;
+    return _value(label, initial ?? options.first);
   }
 
   String text(String label, String initial) {
     defs.add(TextKnob(label));
-    return values.putIfAbsent(label, () => initial) as String;
+    return _value(label, initial);
   }
 
   bool boolean(String label, {bool initial = false}) {
     defs.add(BoolKnob(label));
-    return values.putIfAbsent(label, () => initial) as bool;
+    return _value(label, initial);
   }
 
   double number(String label, double initial, {double min = 0, double max = 100, int? divisions}) {
     defs.add(NumberKnob(label, min, max, divisions));
-    return values.putIfAbsent(label, () => initial) as double;
+    return _value(label, initial);
   }
+
+  /// The knob's current value, starting at [initial].
+  T _value<T>(String label, T initial) => values.putIfAbsent(label, () => initial) as T;
 
   static String _name(Object? o) => o is Enum ? o.name : '$o';
 }

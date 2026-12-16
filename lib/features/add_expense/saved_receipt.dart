@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/services.dart';
@@ -111,7 +112,7 @@ class _SavedReceiptOverlayState extends State<SavedReceiptOverlay> with SingleTi
   void _tick() {
     if (!_tore && _ms >= _msOf(_tearStart)) {
       _tore = true;
-      HapticFeedback.lightImpact();
+      unawaited(HapticFeedback.lightImpact());
     }
     if (_flyBy == null && _ms >= _msOf(_flyStart)) _flyBy = _measureFlight();
   }

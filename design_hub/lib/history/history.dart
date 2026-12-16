@@ -78,7 +78,9 @@ class HubHistory {
     try {
       final raw = await rootBundle.loadString(assetPath);
       return HubHistory.parse(jsonDecode(raw) as Map<String, dynamic>);
-    } catch (_) {
+    } on Object {
+      // Missing asset (FlutterError), bad JSON (FormatException) or an
+      // unexpected shape (TypeError): show the hub without history.
       return HubHistory.empty();
     }
   }
@@ -91,7 +93,7 @@ class HubHistory {
       generatedAt: DateTime.tryParse(j['generatedAt'] as String? ?? ''),
       uncommitted: {for (final f in (j['uncommitted'] as List? ?? const [])) f as String},
       commits: [
-        for (final c in (j['commits'] as List? ?? const []))
+        for (final c in (j['commits'] as List? ?? const []).cast<Map<String, dynamic>>())
           HubCommit(
             hash: c['hash'] as String,
             author: c['author'] as String,
