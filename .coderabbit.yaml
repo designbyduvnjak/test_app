@@ -1,7 +1,10 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 #
-# CodeRabbit reviews every pull request into develop. This file tells it what
-# matters in this project. Settings: https://docs.coderabbit.ai/reference/configuration
+# Tells CodeRabbit what matters when it reviews pull requests into develop.
+# While this repo has fewer than 10 stars, reviews don't start on their own:
+# comment `@coderabbitai review` on the pull request.
+# Settings: https://docs.coderabbit.ai/reference/configuration
+#
 # CodeRabbit reads this file from the pull request's own branch, so a change
 # here applies to the pull request that makes it.
 
@@ -15,8 +18,8 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
-    # develop is the default branch and is reviewed anyway. It is named here
-    # so reviews keep running if the default branch ever changes.
+    # develop is the default branch, so it is covered anyway. It is named here
+    # so that stays true if the default branch ever changes.
     base_branches:
       - "^develop$"
 
