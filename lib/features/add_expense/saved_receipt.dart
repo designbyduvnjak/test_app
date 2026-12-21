@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/services.dart';
@@ -51,9 +52,9 @@ class _SavedReceiptOverlayState extends State<SavedReceiptOverlay> with SingleTi
   static const _hold = Duration(milliseconds: 1500);
   static const _tear = Duration(milliseconds: 350);
   static const _fly = Duration(milliseconds: 650);
-  static final _tearStart = _enter + _hold;
-  static final _flyStart = _tearStart + _tear;
-  static final _total = _flyStart + _fly;
+  static final Duration _tearStart = _enter + _hold;
+  static final Duration _flyStart = _tearStart + _tear;
+  static final Duration _total = _flyStart + _fly;
 
   /// Figma: 192 from the top of an 844 pt screen, a little above centre.
   static const _placement = Alignment(0, -.2);
@@ -68,7 +69,7 @@ class _SavedReceiptOverlayState extends State<SavedReceiptOverlay> with SingleTi
   // Reduced motion is handled in build. Without preserve the controller
   // would also shorten the hold, and the receipt would only flash.
   late final _controller = AnimationController(vsync: this, duration: _total, animationBehavior: AnimationBehavior.preserve);
-  final _topKey = GlobalKey();
+  final GlobalKey<State<StatefulWidget>> _topKey = GlobalKey();
 
   /// From the top half's centre to the target's, worked out as it takes off.
   Offset? _flyBy;
@@ -111,7 +112,7 @@ class _SavedReceiptOverlayState extends State<SavedReceiptOverlay> with SingleTi
   void _tick() {
     if (!_tore && _ms >= _msOf(_tearStart)) {
       _tore = true;
-      HapticFeedback.lightImpact();
+      unawaited(HapticFeedback.lightImpact());
     }
     if (_flyBy == null && _ms >= _msOf(_flyStart)) _flyBy = _measureFlight();
   }
@@ -165,7 +166,7 @@ class _SavedReceiptOverlayState extends State<SavedReceiptOverlay> with SingleTi
             final flyingTop = Transform.translate(
               offset: Offset(0, -_tearLift * tear) + (_flyBy ?? Offset.zero) * fly,
               child: Transform.scale(
-                scale: lerpDouble(1, _landScale, fly)!,
+                scale: lerpDouble(1, _landScale, fly),
                 child: Opacity(opacity: 1 - (still ? away : const Interval(.55, 1).transform(flyT)), child: top),
               ),
             );

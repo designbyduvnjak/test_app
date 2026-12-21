@@ -32,7 +32,7 @@ final dataEntries = <HubEntry>[
     id: 'expense-row',
     name: 'Expense row',
     codeName: 'RaptorExpenseRow',
-    sourcePaths: ['$_c/expense_row.dart'],
+    sourcePaths: const ['$_c/expense_row.dart'],
     examples: [
       HubExample(
         'Expenses tab · grouped by day',
@@ -88,7 +88,7 @@ final dataEntries = <HubEntry>[
     id: 'tag',
     name: 'Tag',
     codeName: 'RaptorTag',
-    sourcePaths: ['$_c/tag.dart'],
+    sourcePaths: const ['$_c/tag.dart'],
     examples: [
       HubExample('Category', (_) => const RaptorTag(label: 'Groceries', leading: RaptorCategoryGlyph(RaptorCategory.groceries, size: 16))),
       HubExample('Who paid', (_) => const RaptorTag(label: 'Amer', leading: RaptorAvatar(name: 'Amer', tone: RaptorAvatarTone.sky, size: RaptorAvatarSize.small))),
@@ -126,7 +126,7 @@ final dataEntries = <HubEntry>[
     id: 'summary',
     name: 'Spending summary',
     codeName: 'RaptorSpendingCard',
-    sourcePaths: ['$_c/spending_summary.dart', '$_c/money.dart'],
+    sourcePaths: const ['$_c/spending_summary.dart', '$_c/money.dart'],
     examples: [
       HubExample('Home · Spending card', (_) => const RaptorSpendingCard(month: 'November', spent: 826.12, plan: 900, daysLeft: 2)),
       HubExample('Over plan · extended', (_) => const RaptorSpendingCard(month: 'November', spent: 948.40, plan: 900, daysLeft: 2), note: 'Gauge turns red'),
@@ -153,7 +153,7 @@ final dataEntries = <HubEntry>[
     id: 'bill-card',
     name: 'Bill row',
     codeName: 'RaptorBillRow',
-    sourcePaths: ['$_c/bill_row.dart'],
+    sourcePaths: const ['$_c/bill_row.dart'],
     examples: [
       HubExample(
         'Bills screen',
@@ -169,13 +169,13 @@ final dataEntries = <HubEntry>[
             SizedBox(height: 24),
             RaptorBillsSection(title: 'Coming up', children: [
               RaptorBillRow(name: 'Electricity', amount: 96.40, dueText: 'Due in 1 day', status: RaptorBillStatus.recurring, showDivider: false, onMarkPaid: _noop),
-              RaptorBillRow(name: 'Heating', amount: 112.00, dueText: 'Due in 1 day', onMarkPaid: _noop),
+              RaptorBillRow(name: 'Heating', amount: 112, dueText: 'Due in 1 day', onMarkPaid: _noop),
             ]),
           ]),
         ),
         wide: true,
       ),
-      HubExample('Paid · extended', (_) => const Phone(child: RaptorBillRow(name: 'Internet', amount: 49.00, dueText: 'Paid 2 Nov', status: RaptorBillStatus.paid, showDivider: false)), wide: true),
+      HubExample('Paid · extended', (_) => const Phone(child: RaptorBillRow(name: 'Internet', amount: 49, dueText: 'Paid 2 Nov', status: RaptorBillStatus.paid, showDivider: false)), wide: true),
       HubExample(
         'Home · due dates',
         (_) => Phone(
@@ -210,7 +210,7 @@ final dataEntries = <HubEntry>[
     id: 'stats',
     name: 'Stat tiles',
     codeName: 'RaptorStatTile',
-    sourcePaths: ['$_c/stat_tile.dart'],
+    sourcePaths: const ['$_c/stat_tile.dart'],
     examples: [
       HubExample(
         'Under the Insights chart',
@@ -237,7 +237,7 @@ final dataEntries = <HubEntry>[
     id: 'chart',
     name: 'Spending chart',
     codeName: 'RaptorSpendingChart',
-    sourcePaths: ['$_c/spending_chart.dart'],
+    sourcePaths: const ['$_c/spending_chart.dart'],
     examples: [
       HubExample('Last 7 days', (_) => const Phone(child: RaptorSpendingChart(bars: _week, selectedIndex: 6)), wide: true, note: 'Today in blue'),
       HubExample(
@@ -291,7 +291,7 @@ final dataEntries = <HubEntry>[
     id: 'members',
     name: 'Avatar',
     codeName: 'RaptorAvatar',
-    sourcePaths: ['$_c/avatar.dart'],
+    sourcePaths: const ['$_c/avatar.dart'],
     examples: [
       HubExample('Zejneba · 36', (_) => const RaptorAvatar(name: 'Zejneba', tone: RaptorAvatarTone.ink)),
       HubExample('Amer · 36', (_) => const RaptorAvatar(name: 'Amer', tone: RaptorAvatarTone.sky)),

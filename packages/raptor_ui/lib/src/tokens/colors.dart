@@ -84,45 +84,45 @@ abstract final class RaptorPrimitives {
 /// Semantic colours. Designs and code use these, so one change updates every screen.
 abstract final class RaptorColors {
   // Text
-  static const textPrimary = RaptorPrimitives.ink900;
-  static const textSecondary = RaptorPrimitives.gray600;
-  static const textTertiary = RaptorPrimitives.gray400;
-  static const textBody = RaptorPrimitives.gray700;
-  static const textInverse = RaptorPrimitives.white;
-  static const textDanger = RaptorPrimitives.red600;
-  static const textSuccess = RaptorPrimitives.green700;
+  static const Color textPrimary = RaptorPrimitives.ink900;
+  static const Color textSecondary = RaptorPrimitives.gray600;
+  static const Color textTertiary = RaptorPrimitives.gray400;
+  static const Color textBody = RaptorPrimitives.gray700;
+  static const Color textInverse = RaptorPrimitives.white;
+  static const Color textDanger = RaptorPrimitives.red600;
+  static const Color textSuccess = RaptorPrimitives.green700;
 
   // Icon
-  static const iconPrimary = RaptorPrimitives.ink900;
-  static const iconSecondary = RaptorPrimitives.gray600;
-  static const iconInverse = RaptorPrimitives.white;
+  static const Color iconPrimary = RaptorPrimitives.ink900;
+  static const Color iconSecondary = RaptorPrimitives.gray600;
+  static const Color iconInverse = RaptorPrimitives.white;
 
   // Border
-  static const borderDefault = RaptorPrimitives.gray200;
-  static const borderSubtle = RaptorPrimitives.gray150;
-  static const borderDashed = RaptorPrimitives.gray300;
-  static const borderFocus = RaptorPrimitives.blue600;
-  static const borderStrong = RaptorPrimitives.ink900;
+  static const Color borderDefault = RaptorPrimitives.gray200;
+  static const Color borderSubtle = RaptorPrimitives.gray150;
+  static const Color borderDashed = RaptorPrimitives.gray300;
+  static const Color borderFocus = RaptorPrimitives.blue600;
+  static const Color borderStrong = RaptorPrimitives.ink900;
 
   // Background
-  static const bgApp = RaptorPrimitives.gray50;
-  static const bgSurface = RaptorPrimitives.white;
-  static const bgSubtle = RaptorPrimitives.gray100;
-  static const bgInverse = RaptorPrimitives.ink900;
-  static const bgHero = RaptorPrimitives.navy900;
-  static const bgAccentSoft = RaptorPrimitives.blue200;
-  static const bgSelected = RaptorPrimitives.blue50;
+  static const Color bgApp = RaptorPrimitives.gray50;
+  static const Color bgSurface = RaptorPrimitives.white;
+  static const Color bgSubtle = RaptorPrimitives.gray100;
+  static const Color bgInverse = RaptorPrimitives.ink900;
+  static const Color bgHero = RaptorPrimitives.navy900;
+  static const Color bgAccentSoft = RaptorPrimitives.blue200;
+  static const Color bgSelected = RaptorPrimitives.blue50;
 
   // Status
-  static const statusDanger = RaptorPrimitives.red600;
-  static const statusDangerSoft = RaptorPrimitives.red50;
-  static const statusSuccess = RaptorPrimitives.green700;
-  static const statusSuccessSoft = RaptorPrimitives.green50;
+  static const Color statusDanger = RaptorPrimitives.red600;
+  static const Color statusDangerSoft = RaptorPrimitives.red50;
+  static const Color statusSuccess = RaptorPrimitives.green700;
+  static const Color statusSuccessSoft = RaptorPrimitives.green50;
 
   // Chart
   /// Slices of a category breakdown, largest first. Figma: Home / Where your
   /// money went. Unlike the category colours, these follow rank, not category.
-  static const chartSeries = [
+  static const List<Color> chartSeries = [
     RaptorPrimitives.sky600,
     RaptorPrimitives.sky400,
     RaptorPrimitives.midnight700,
@@ -141,7 +141,7 @@ abstract final class RaptorColors {
   static const destructiveHover = Color(0xFFC2352F);
 
   /// Pressed / hover fill of the Primary button.
-  static const inverseHover = RaptorPrimitives.ink800;
+  static const Color inverseHover = RaptorPrimitives.ink800;
 
   /// Gauge fill on the Spending card. Not an app token.
   static const sky400 = Color(0xFF95BFF9);

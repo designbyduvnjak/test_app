@@ -54,7 +54,7 @@ class _StatusBar extends StatelessWidget {
       height: 44,
       padding: const EdgeInsets.fromLTRB(28, 0, 24, 0),
       child: Row(children: [
-        Text('9:41', style: RaptorText.subheadlineSemiBold),
+        const Text('9:41', style: RaptorText.subheadlineSemiBold),
         const Spacer(),
         Container(width: 17, height: 11, decoration: BoxDecoration(color: RaptorColors.textPrimary, borderRadius: BorderRadius.circular(4))),
       ]),

@@ -1,14 +1,7 @@
 /// Raptor design system: tokens, icons and components.
 library;
 
-export 'src/tokens/colors.dart';
-export 'src/tokens/typography.dart';
-export 'src/tokens/layout.dart';
-export 'src/icons/raptor_icons.dart';
-export 'src/icons/category.dart';
 export 'src/brand/raptor_logo.dart';
-export 'src/foundation/foundation.dart';
-export 'src/theme.dart';
 export 'src/components/add_button.dart';
 export 'src/components/amount_input.dart';
 export 'src/components/avatar.dart';
@@ -37,3 +30,10 @@ export 'src/components/tag.dart';
 export 'src/components/toast.dart';
 export 'src/components/top_bar.dart';
 export 'src/components/totals_notice.dart';
+export 'src/foundation/foundation.dart';
+export 'src/icons/category.dart';
+export 'src/icons/raptor_icons.dart';
+export 'src/theme.dart';
+export 'src/tokens/colors.dart';
+export 'src/tokens/layout.dart';
+export 'src/tokens/typography.dart';

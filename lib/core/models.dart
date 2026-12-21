@@ -11,7 +11,7 @@ enum PaymentMethod {
   cash('Cash'),
   card('Card');
 
-  const PaymentMethod(this.label);
+  PaymentMethod(this.label);
   final String label;
 }
 

@@ -22,7 +22,7 @@ enum RaptorChipSize {
   /// 44 high, Label/Button 15/20. Quick amounts, stretched to share a row.
   large(RaptorSize.controlMd, RaptorText.labelButton);
 
-  const RaptorChipSize(this.height, this.label);
+  RaptorChipSize(this.height, this.label);
   final double height;
   final TextStyle label;
 }

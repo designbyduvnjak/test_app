@@ -12,7 +12,7 @@ enum RaptorCategoryTileSize {
   md(40),
   lg(48);
 
-  const RaptorCategoryTileSize(this.size);
+  RaptorCategoryTileSize(this.size);
   final double size;
 }
 

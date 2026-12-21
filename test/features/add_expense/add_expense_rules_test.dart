@@ -21,9 +21,7 @@ void main() {
 
     test('agrees with what the keypad builds', () {
       final keypad = RaptorAmountController();
-      for (final k in ['2', '4', ',', '5']) {
-        keypad.press(k);
-      }
+      ['2', '4', ',', '5'].forEach(keypad.press);
       expect(AddExpenseRules.parseAmount(keypad.value), 2450);
       keypad.set(20);
       expect(AddExpenseRules.parseAmount(keypad.value), 2000);

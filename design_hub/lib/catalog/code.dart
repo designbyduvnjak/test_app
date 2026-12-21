@@ -24,7 +24,7 @@ enum CodeLang {
   flutter('Flutter'),
   reactNative('React Native');
 
-  const CodeLang(this.label);
+  CodeLang(this.label);
   final String label;
 }
 
@@ -205,7 +205,7 @@ const _width = 40;
 /// per line reads better than a tall list, and the panel scrolls sideways.
 const _wideWidth = 80;
 
-List<String> _indent(List<String> lines) => [for (final l in lines) l.isEmpty ? l : '  $l'];
+List<String> _indent(List<String> lines) => [for (final l in lines) if (l.isEmpty) l else '  $l'];
 
 List<String> _around(String before, List<String> lines, String after) {
   final out = [...lines];

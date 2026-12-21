@@ -157,7 +157,7 @@ class RaptorCategoryBreakdown extends StatelessWidget {
             SizedBox.square(
               dimension: 140,
               child: CustomPaint(
-                painter: _DonutPainter([for (final s in slices) total <= 0 ? 0 : s.amount / total]),
+                painter: _DonutPainter([for (final s in slices) if (total <= 0) 0 else s.amount / total]),
                 child: Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Text(totalLabel, style: RaptorText.footnote.copyWith(color: RaptorColors.textSecondary)),

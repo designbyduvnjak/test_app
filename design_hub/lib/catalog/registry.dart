@@ -12,16 +12,16 @@ import 'entries_forms.dart';
 const _src = 'packages/raptor_ui/lib/src';
 
 final foundationEntries = <HubEntry>[
-  HubEntry(id: 'brand', name: 'Brand & logo', sourcePaths: ['$_src/brand/raptor_logo.dart'], codeName: 'RaptorLogo', thumbnail: brandThumb, page: (_) => const BrandPage()),
+  HubEntry(id: 'brand', name: 'Brand & logo', sourcePaths: const ['$_src/brand/raptor_logo.dart'], codeName: 'RaptorLogo', thumbnail: brandThumb, page: (_) => const BrandPage()),
   const HubEntry(id: 'surfaces', name: 'Surfaces & atmosphere', figma: false, status: HubStatus.planned),
-  HubEntry(id: 'colors', name: 'Colour', sourcePaths: ['$_src/tokens/colors.dart'], codeName: 'RaptorColors', thumbnail: colorsThumb, page: (_) => const ColorsPage()),
-  HubEntry(id: 'type', name: 'Typography', sourcePaths: ['$_src/tokens/typography.dart'], codeName: 'RaptorText', thumbnail: typeThumb, page: (_) => const TypePage()),
-  HubEntry(id: 'spacing', name: 'Spacing & grid', sourcePaths: ['$_src/tokens/layout.dart'], codeName: 'RaptorSpace', thumbnail: spacingThumb, page: (_) => const SpacingPage()),
-  HubEntry(id: 'radius', name: 'Radius, sizing & elevation', sourcePaths: ['$_src/tokens/layout.dart'], codeName: 'RaptorRadius', thumbnail: radiusThumb, page: (_) => const RadiusPage()),
+  HubEntry(id: 'colors', name: 'Colour', sourcePaths: const ['$_src/tokens/colors.dart'], codeName: 'RaptorColors', thumbnail: colorsThumb, page: (_) => const ColorsPage()),
+  HubEntry(id: 'type', name: 'Typography', sourcePaths: const ['$_src/tokens/typography.dart'], codeName: 'RaptorText', thumbnail: typeThumb, page: (_) => const TypePage()),
+  HubEntry(id: 'spacing', name: 'Spacing & grid', sourcePaths: const ['$_src/tokens/layout.dart'], codeName: 'RaptorSpace', thumbnail: spacingThumb, page: (_) => const SpacingPage()),
+  HubEntry(id: 'radius', name: 'Radius, sizing & elevation', sourcePaths: const ['$_src/tokens/layout.dart'], codeName: 'RaptorRadius', thumbnail: radiusThumb, page: (_) => const RadiusPage()),
   HubEntry(
     id: 'icons',
     name: 'Iconography',
-    sourcePaths: ['$_src/icons/raptor_icons.dart', '$_src/icons/category.dart', '$_src/components/category_tile.dart'],
+    sourcePaths: const ['$_src/icons/raptor_icons.dart', '$_src/icons/category.dart', '$_src/components/category_tile.dart'],
     codeName: 'RaptorIcons',
     thumbnail: iconsThumb,
     page: (_) => const IconsPage(),

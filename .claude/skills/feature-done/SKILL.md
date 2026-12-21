@@ -63,6 +63,7 @@ That one go covers steps 5 to 7: committing, pushing, opening the PR and merging
 ## 7. Merge
 
 - Check that the PR targets `develop` (`gh pr view <number> --json baseRefName`). If it targets anything else, stop and ask.
+- Wait for GitHub's checks: `gh pr checks <number> --watch`. If any check fails, stop and report it. Never merge with a failing check.
 - If it depends on another open PR, merge that one first.
 - Merge with a merge commit and delete the branch: `gh pr merge <number> --merge --delete-branch`. Never use `--squash` or `--rebase`. `develop` keeps every step commit, and the merge commit groups them, so the history graph shows each feature as its own branch (CONTRIBUTING.md, step 5).
 - Then `git switch develop && git pull`. Check that `flutter test` still passes on `develop`.

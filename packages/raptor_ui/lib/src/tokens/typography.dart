@@ -32,9 +32,9 @@ class TextStyleToken {
 abstract final class RaptorText {
   static const _f = 'Figtree';
   static const _p = 'raptor_ui';
-  static const _r = FontWeight.w400;
-  static const _m = FontWeight.w500;
-  static const _sb = FontWeight.w600;
+  static const FontWeight _r = FontWeight.w400;
+  static const FontWeight _m = FontWeight.w500;
+  static const FontWeight _sb = FontWeight.w600;
 
   static const displayHero = TextStyle(fontFamily: _f, package: _p, fontWeight: _m, fontSize: 40, height: 44 / 40, letterSpacing: -0.8);
   static const displayLargeTitle = TextStyle(fontFamily: _f, package: _p, fontWeight: _m, fontSize: 28, height: 34 / 28, letterSpacing: -0.28);

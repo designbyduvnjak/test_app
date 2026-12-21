@@ -22,7 +22,7 @@ class ChangelogPage extends StatelessWidget {
       const SizedBox(height: 10),
       ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 720),
-        child: Text(
+        child: const Text(
           'Every commit that changed packages/raptor_ui, newest first, with the components it touched. Commit messages that mention #12 or a ticket key like RAP-42 link to the ticket.',
           style: Hub.lead,
         ),

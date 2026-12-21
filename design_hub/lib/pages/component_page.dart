@@ -89,12 +89,12 @@ class _ComponentPageState extends State<ComponentPage> {
 
   Widget _overview() {
     if (!e.inCode) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const SizedBox(height: 28),
+      return const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SizedBox(height: 28),
         HubCard(
           child: Row(children: [
-            const RaptorIcon(RaptorIcons.clock, color: Hub.t3),
-            const SizedBox(width: 12),
+            RaptorIcon(RaptorIcons.clock, color: Hub.t3),
+            SizedBox(width: 12),
             Expanded(
               child: Text(
                 'Not in code yet. This page shows the guidance from the HTML design system; the component is planned for the Extended set.',
@@ -219,7 +219,7 @@ class _Header extends StatelessWidget {
       if (docs.desc.isNotEmpty) ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: SelectableText(docs.desc, style: Hub.lead)),
       const SizedBox(height: 16),
       Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        e.figma ? const HubTag('Figma') : const HubTag('Extended', muted: true),
+        if (e.figma) const HubTag('Figma') else const HubTag('Extended', muted: true),
         if (e.inCode)
           const HubTag('In code', color: Hub.green, background: Color(0xFFE4F5EA))
         else

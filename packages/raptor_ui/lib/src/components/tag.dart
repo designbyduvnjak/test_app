@@ -18,7 +18,7 @@ class RaptorTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: DashedBorderPainter(color: RaptorColors.borderDashed, radius: RaptorRadius.full),
+      painter: const DashedBorderPainter(color: RaptorColors.borderDashed, radius: RaptorRadius.full),
       child: Container(
         height: 28,
         padding: const EdgeInsets.symmetric(horizontal: RaptorSpace.s12),

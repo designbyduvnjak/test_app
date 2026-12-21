@@ -14,7 +14,7 @@ enum RaptorTab {
   bills('Bills', RaptorIcons.calendar),
   insights('Insights', RaptorIcons.chart);
 
-  const RaptorTab(this.label, this.icon);
+  RaptorTab(this.label, this.icon);
   final String label;
   final RaptorIconData icon;
 }

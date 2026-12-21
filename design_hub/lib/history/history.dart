@@ -43,6 +43,7 @@ class HubCommit {
 
 /// Git history of the design system, written by tool/generate_history.dart.
 class HubHistory {
+
   HubHistory({
     required this.repoUrl,
     required this.generatedAt,
@@ -50,6 +51,27 @@ class HubHistory {
     required this.uncommitted,
     this.available = true,
   });
+  factory HubHistory.parse(Map<String, dynamic> j) {
+    final repo = j['repo'] as String?;
+    final ticketBase = j['ticketBaseUrl'] as String?;
+    return HubHistory(
+      repoUrl: repo,
+      generatedAt: DateTime.tryParse(j['generatedAt'] as String? ?? ''),
+      uncommitted: {for (final f in (j['uncommitted'] as List? ?? const [])) f as String},
+      commits: [
+        for (final c in (j['commits'] as List? ?? const []).cast<Map<String, dynamic>>())
+          HubCommit(
+            hash: c['hash'] as String,
+            author: c['author'] as String,
+            date: DateTime.parse(c['date'] as String),
+            subject: c['subject'] as String,
+            body: c['body'] as String? ?? '',
+            files: [for (final f in c['files'] as List) f as String],
+            refs: parseRefs('${c['subject']}\n${c['body'] ?? ''}', repo, ticketBase),
+          ),
+      ],
+    );
+  }
 
   HubHistory.empty()
       : repoUrl = null,
@@ -78,31 +100,11 @@ class HubHistory {
     try {
       final raw = await rootBundle.loadString(assetPath);
       return HubHistory.parse(jsonDecode(raw) as Map<String, dynamic>);
-    } catch (_) {
+    } on Object {
+      // Missing asset (FlutterError), bad JSON (FormatException) or an
+      // unexpected shape (TypeError): show the hub without history.
       return HubHistory.empty();
     }
-  }
-
-  factory HubHistory.parse(Map<String, dynamic> j) {
-    final repo = j['repo'] as String?;
-    final ticketBase = j['ticketBaseUrl'] as String?;
-    return HubHistory(
-      repoUrl: repo,
-      generatedAt: DateTime.tryParse(j['generatedAt'] as String? ?? ''),
-      uncommitted: {for (final f in (j['uncommitted'] as List? ?? const [])) f as String},
-      commits: [
-        for (final c in (j['commits'] as List? ?? const []))
-          HubCommit(
-            hash: c['hash'] as String,
-            author: c['author'] as String,
-            date: DateTime.parse(c['date'] as String),
-            subject: c['subject'] as String,
-            body: c['body'] as String? ?? '',
-            files: [for (final f in c['files'] as List) f as String],
-            refs: parseRefs('${c['subject']}\n${c['body'] ?? ''}', repo, ticketBase),
-          ),
-      ],
-    );
   }
 
   /// "#12" links to the GitHub issue or PR (GitHub redirects issues/12 to a

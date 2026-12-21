@@ -10,7 +10,7 @@ import '../shell/widgets.dart';
 
 /// Language of the Code panel. Shared by every playground, so someone
 /// building a React Native app sees React Native on every page.
-final hubCodeLang = ValueNotifier(CodeLang.flutter);
+final ValueNotifier<CodeLang> hubCodeLang = ValueNotifier(CodeLang.flutter);
 
 /// Live preview of the real widget with controls for its options.
 class HubPlayground extends StatefulWidget {
@@ -56,7 +56,7 @@ class _HubPlaygroundState extends State<HubPlayground> {
           decoration: wide ? null : const BoxDecoration(border: Border(top: BorderSide(color: Hub.line))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
             Row(children: [
-              Expanded(child: Text('Options', style: Hub.label)),
+              const Expanded(child: Text('Options', style: Hub.label)),
               RaptorButton(
                 label: 'Reset',
                 variant: RaptorButtonVariant.ghost,
@@ -101,7 +101,7 @@ class _HubPlaygroundState extends State<HubPlayground> {
       BoolKnob() => Row(children: [
           Expanded(child: label),
           Switch(
-            value: v as bool,
+            value: v as bool? ?? false,
             onChanged: (x) => _set(d.label, x),
             activeTrackColor: RaptorColors.bgInverse,
             inactiveTrackColor: RaptorColors.borderDefault,
@@ -113,12 +113,12 @@ class _HubPlaygroundState extends State<HubPlayground> {
       TextKnob() => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           label,
           const SizedBox(height: 4),
-          _TextKnobField(value: v as String, onChanged: (x) => _set(d.label, x)),
+          _TextKnobField(value: v as String? ?? '', onChanged: (x) => _set(d.label, x)),
         ]),
       NumberKnob(:final min, :final max, :final divisions) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [Expanded(child: label), Text((v as double).toStringAsFixed(divisions != null ? 0 : 2), style: Hub.small)]),
+          Row(children: [Expanded(child: label), Text((v as double? ?? min).toStringAsFixed(divisions != null ? 0 : 2), style: Hub.small)]),
           Slider(
-            value: v.clamp(min, max),
+            value: (v ?? min).clamp(min, max),
             min: min,
             max: max,
             divisions: divisions,
@@ -220,7 +220,7 @@ class _HubCodePanelState extends State<HubCodePanel> {
         final text = widget.code.render(lang);
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
           Row(children: [
-            Expanded(child: Text('Code', style: Hub.label)),
+            const Expanded(child: Text('Code', style: Hub.label)),
             RaptorButton(
               label: _copied ? 'Copied' : 'Copy',
               icon: _copied ? RaptorIcons.check : RaptorIcons.copy,
@@ -241,7 +241,7 @@ class _HubCodePanelState extends State<HubCodePanel> {
           HubCodeBlock(text),
           if (lang == CodeLang.reactNative) ...[
             const SizedBox(height: 8),
-            Text('There is no React Native package yet. This is its planned API: the same components and props as Flutter.', style: Hub.small),
+            const Text('There is no React Native package yet. This is its planned API: the same components and props as Flutter.', style: Hub.small),
           ],
         ]);
       },

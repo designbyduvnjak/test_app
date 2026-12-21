@@ -193,7 +193,7 @@ class RaptorBillDateTile extends StatelessWidget {
 
 /// Section of bills with a Headline title and a Footnote explanation.
 class RaptorBillsSection extends StatelessWidget {
-  const RaptorBillsSection({super.key, required this.title, this.description, required this.children});
+  const RaptorBillsSection({super.key, required this.title, required this.children, this.description});
 
   final String title;
   final String? description;
