@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# Tells CodeRabbit what matters when it reviews pull requests into develop.
+# While this repo has fewer than 10 stars, reviews don't start on their own:
+# comment `@coderabbitai review` on the pull request.
+# Settings: https://docs.coderabbit.ai/reference/configuration
+#
+# CodeRabbit reads this file from the pull request's own branch, so a change
+# here applies to the pull request that makes it.
+
+language: en-GB
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  poem: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    # develop is the default branch, so it is covered anyway. It is named here
+    # so that stays true if the default branch ever changes.
+    base_branches:
+      - "^develop$"
+
+  # Skip files nobody writes by hand. The app ships on iOS and Android only,
+  # so the desktop and web runners are scaffolding.
+  path_filters:
+    - "!**/pubspec.lock"
+    - "!**/*.g.dart"
+    - "!**/*.freezed.dart"
+    - "!**/*.mocks.dart"
+    - "!**/GeneratedPluginRegistrant.*"
+    - "!**/generated_plugin_registrant.*"
+    - "!**/generated_plugins.cmake"
+    - "!**/Flutter/ephemeral/**"
+    - "!linux/**"
+    - "!macos/**"
+    - "!windows/**"
+    - "!web/**"
+
+  path_instructions:
+    - path: "**/*.dart"
+      instructions: |
+        Raptor is a household expense tracker in Flutter for iOS and Android.
+        The product spec is docs/Raptor-PRD.md.
+        - Lines longer than 80 characters are intentional. Don't suggest running
+          `dart format` or rewrapping lines.
+        - `TODO(product):` comments mark items the PRD leaves open. They are
+          intentional; don't ask for them to be resolved.
+        - Money is stored as whole fening in the `Fening` type (1 KM = 100
+          fening), never as a double. Flag any arithmetic, storage or comparison
+          of amounts in doubles; converting to KM is only for display.
+    - path: "lib/**"
+      instructions: |
+        App code: shared models and data in lib/core/, one folder per screen in
+        lib/features/<feature>/.
+        - Use the design system in packages/raptor_ui: RaptorColors, RaptorText,
+          RaptorSpace, RaptorRadius and RaptorSize, and its components. Flag
+          hard-coded colours (Color(0x...), Colors.*), font sizes, spacing,
+          radii and sizes, and widgets that rebuild something raptor_ui already
+          has.
+        - Tap targets must be at least 44 pt on iOS and 48 dp on Android.
+          RaptorSize.minTarget is 44, so on its own it is too small for Android.
+        - Text and icons need WCAG AA contrast, and icon-only controls need a
+          semantic label.
+        - Copy is calm and plain, and never shames the user about spending.
+        - Reversible actions use a toast with Undo instead of a confirmation
+          dialog. Dialogs are only for changes that would be lost.
+        - Logic that can be tested without widgets (formatting, rules,
+          summaries) should be in its own file with unit tests under test/.
+    - path: "packages/raptor_ui/**"
+      instructions: |
+        The Raptor design system: tokens and shared components. It is the
+        single source of truth for colours, type, spacing and components.
+        - New tokens and components must be exported from lib/raptor_ui.dart.
+        - Components take their values from tokens, not literals.
+        - New or changed components should appear in the design hub
+          (design_hub/lib/catalog) so they can be previewed.
+        - Check accessibility: tap targets (at least 44 pt on iOS and 48 dp on
+          Android), contrast and semantics.
+    - path: "test/**"
+      instructions: |
+        Tests mirror lib/ (test/features/<feature>/). Check that each test
+        asserts the behaviour it names, covers edge cases (zero, very large
+        amounts, empty lists, month boundaries) and doesn't only pump a widget.
+    - path: "docs/**"
+      instructions: |
+        Design inputs and the PRD. When the PRD changes behaviour, the change
+        should add a line to its Decision log (section 14). Check the wording
+        is plain and consistent with the rest of the document.
