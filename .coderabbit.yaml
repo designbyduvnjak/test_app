@@ -57,8 +57,10 @@ reviews:
           hard-coded colours (Color(0x...), Colors.*), font sizes, spacing,
           radii and sizes, and widgets that rebuild something raptor_ui already
           has.
-        - Tap targets must be at least RaptorSize.minTarget. Text and icons
-          need WCAG AA contrast, and icon-only controls need a semantic label.
+        - Tap targets must be at least 44 pt on iOS and 48 dp on Android.
+          RaptorSize.minTarget is 44, so on its own it is too small for Android.
+        - Text and icons need WCAG AA contrast, and icon-only controls need a
+          semantic label.
         - Copy is calm and plain, and never shames the user about spending.
         - Reversible actions use a toast with Undo instead of a confirmation
           dialog. Dialogs are only for changes that would be lost.
@@ -72,7 +74,8 @@ reviews:
         - Components take their values from tokens, not literals.
         - New or changed components should appear in the design hub
           (design_hub/lib/catalog) so they can be previewed.
-        - Check accessibility: tap target size, contrast and semantics.
+        - Check accessibility: tap targets (at least 44 pt on iOS and 48 dp on
+          Android), contrast and semantics.
     - path: "test/**"
       instructions: |
         Tests mirror lib/ (test/features/<feature>/). Check that each test
